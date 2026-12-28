@@ -1,6 +1,6 @@
 # Examples and workflow
 
-Download the repository or the skill archive. Open the HTML files locally. Use fictional content for the first run.
+The offline demos use a fictional coffee shop to show how to compare options and check results. Your project starts with your own content, visitors and references. Download the repository or the skill archive and open the HTML files locally.
 
 ## From a reference to a choice
 
@@ -13,8 +13,6 @@ The [direction guide](../skills/web-reframe/references/creative-direction.md) an
 ## Test the experience
 
 Open [Fidelity Report](../skills/web-reframe/assets/fidelity-report.html). Play **Coffee switch**, compare widths and inspect **Cart boundary → Live checkout**. These are recorded observations of one configuration. A cart demo cannot verify a live purchase.
-
-![Recorded Sela interaction with playback and evidence](fidelity-report.png)
 
 | Offline file | Try this |
 | --- | --- |
