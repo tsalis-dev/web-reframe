@@ -1,4 +1,7 @@
 interface:
   display_name: "Web Reframe"
   short_description: "Turn website references into original sites"
+  icon_small: "./assets/web-reframe.png"
+  icon_large: "./assets/web-reframe.svg"
+  brand_color: "#6043EB"
   default_prompt: "Use $web-reframe to help me describe what I like about a website and adapt it to my own project."

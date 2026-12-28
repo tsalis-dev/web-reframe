@@ -12,9 +12,13 @@ docs/compatibility.md
 docs/direction-lab.png
 docs/examples.md
 docs/fidelity-report.png
+docs/finder.png
+docs/hero.png
 docs/install.md
 docs/project-report.png
 docs/releasing.md
+docs/shelf.png
+docs/story.png
 scripts/install.mjs
 scripts/package.py
 scripts/repository.txt

@@ -6,7 +6,7 @@ header,footer,.row,.spread,.controls,.seg{display:flex;align-items:center;gap:10
 header,footer{padding:16px var(--pad)}
 header{border-bottom:1px solid var(--line)}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
-.mark{background:#5946d3;color:#fff;font-size:25px;width:43px;height:43px;display:grid;place-items:center;border-radius:13px}
+.mark{width:43px;height:43px;display:grid;place-items:center;border-radius:13px}
 .eyebrow,small,.muted,.tag{font-size:13px;color:var(--sub)}
 .tag{margin-left:auto;background:var(--bg);padding:6px 11px;border-radius:14px;font-weight:600}
 h1,h2,h3,p,figure{margin:0}

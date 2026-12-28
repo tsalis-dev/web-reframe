@@ -22,8 +22,8 @@ svg{width:17px;height:17px;flex:none;vertical-align:middle}
 header,footer,.row,.group,.switch,.badge,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 header,footer,.row,.metrics{justify-content:space-between}
 header{padding:16px 22px;border-bottom:1px solid var(--line)}
-#mark{width:38px;height:38px;border-radius:11px;background:#6051dc;color:white;display:grid;place-items:center}
-#mark svg{width:24px;height:24px}
+#mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+
 .sub,footer,details,.metric,figcaption{font-size:12.5px;color:var(--sub)}
 .wrap{display:grid;grid-template-columns:222px minmax(0,1fr)}
 aside{background:var(--fog);border-right:1px solid var(--line);padding:22px 12px}
@@ -98,7 +98,7 @@ footer{padding:13px 22px;border-top:1px solid var(--line)}
 <body>
 <div id="report">
 <header>
- <div class="group"><div id="mark"></div><div><h1>Fidelity Report</h1><p class="sub" id="brand"></p></div></div>
+ <div class="group"><div id="mark"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="wr-purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9178ff"/><stop offset=".54" stop-color="#6043eb"/><stop offset="1" stop-color="#4521c1"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#wr-purple)"/><path d="M20 49V20h30M78 108h30V79" fill="none" stroke="#9bffdd" stroke-width="8" stroke-linejoin="round"/><path d="M31 43h14l8 28 11-24h4l10 24 12-37h15L84 90H73l-8-19-8 19H46Z" fill="#fff"/></svg></div><div><h1>Fidelity Report</h1><p class="sub" id="brand"></p></div></div>
  <div class="group sub" id="scope"></div>
 </header>
 <div class="wrap">
@@ -133,7 +133,6 @@ const el=(tag,text,cls)=>{
  return node;
 };
 const paths={
- mark:'M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M5 12h14',
  visual:'M3 4h18v16H3zM3 16l5-5 4 4 4-4 5 5M14 8h.1',
  motion:'M2 12h4l4-9 4 18 4-9h4',
  interaction:'M4 3l16 7-7 2-3 7zM13 13l7 7',
@@ -164,7 +163,7 @@ const button=(label,handler)=>{
  const node=el('button',label);node.type='button';node.onclick=handler;return node
 };
 q('#brand').textContent='Web Reframe  /  '+data.project;
-q('#mark').append(icon('mark'));
+
 q('#scope').append(icon('functional'),data.scope);
 q('#provenance').textContent=data.provenance;
 q('#revision').textContent=data.revision+' · '+data.checks.length+(data.checks.length===1?' check':' checks');

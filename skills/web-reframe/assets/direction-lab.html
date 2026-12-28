@@ -19,11 +19,11 @@ button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}b
 .chrome{padding:12px var(--pad)}.row,.actions,.tabs{gap:5px}
 .top{border-bottom:1px solid var(--line);padding-block:15px}
 .brand{gap:10px}.brand small,.sub,#status,#hint{color:var(--muted);font-size:12px}
-.mark{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#6154dd;color:white}
+.mark{width:37px;height:37px;border-radius:11px;display:grid;place-items:center}
 .ui{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:9px;min-height:36px;font-size:13px;font-weight:600;padding:7px 12px}
 .ui:hover:enabled{background-color:var(--bg)}.ui.icon{width:37px;padding:6px;color:var(--muted)}
-.ui svg,.mark svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
-.mark svg{width:24px;height:24px}
+.ui svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+
 .ui.primary,.ui.primary:hover{background:var(--ink);color:var(--paper);padding-inline:16px}
 .ui.icon[aria-pressed=true]{color:var(--accent);background:var(--tint)}
 .tabs{background:var(--bg);padding:4px;border-radius:11px;gap:2px}
@@ -79,7 +79,7 @@ details{margin-top:14px}#reduced{color:var(--accent);font-size:13px;margin-top:1
 <body>
 <main>
 <header class="top chrome">
- <div class="row brand"><div class="mark" data-icon="mark"></div><div><h1>Direction Lab</h1><small>Web Reframe · <span id="project"></span></small></div></div>
+ <div class="row brand"><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="wr-purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9178ff"/><stop offset=".54" stop-color="#6043eb"/><stop offset="1" stop-color="#4521c1"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#wr-purple)"/><path d="M20 49V20h30M78 108h30V79" fill="none" stroke="#9bffdd" stroke-width="8" stroke-linejoin="round"/><path d="M31 43h14l8 28 11-24h4l10 24 12-37h15L84 90H73l-8-19-8 19H46Z" fill="#fff"/></svg></div><div><h1>Direction Lab</h1><small>Web Reframe · <span id="project"></span></small></div></div>
  <div class="row"><button id="undo" class="ui icon" data-icon="undo" aria-label="Undo" title="Undo" disabled></button><button class="ui primary" id="save" aria-label="Save direction" data-icon="save">Save<span class="optional">direction</span></button></div>
 </header>
 <div class="chrome tools">
@@ -295,7 +295,6 @@ return {
 // Shared Lab. The project supplies data and renders only the visitor stage.
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
 const glyphs={
- mark:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6M7 12h10M12 7v10',
  undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',save:'M6 3h12v18l-6-4-6 4z',load:'M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6',
  desktop:'M3 4h18v13H3zM8 21h8m-4-4v4',tablet:'M5 2h14v20H5zM11 19h2',phone:'M6 2h12v20H6zM11 19h2',
  replay:'M3 10a9 9 0 1 1 2 8M3 4v6h6M10 9l5 3-5 3z',focus:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
