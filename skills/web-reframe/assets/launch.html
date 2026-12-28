@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Web Reframe</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f7,#141419);--paper:light-dark(#fff,#202027);--ink:light-dark(#191922,#fafaff);--sub:light-dark(#5f606c,#bebecb);--line:light-dark(#e1e2e9,#404049);--accent:light-dark(#5543c2,#bdb3ff);--soft:light-dark(#efecff,#373153);--good:light-dark(#06664d,#85e8be);--warn:light-dark(#994214,#ffbc83);--pad:clamp(14px,2.6vw,28px)}
+body{margin:0;padding:clamp(0px,2vw,26px);background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+.app{max-width:1180px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+header,footer,.row,.spread,.controls,.seg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:16px var(--pad)}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.mark{background:#5946d3;color:#fff;font-size:25px;width:43px;height:43px;display:grid;place-items:center;border-radius:13px}
+.eyebrow,small,.muted,.tag{font-size:13px;color:var(--sub)}
+.tag{margin-left:auto;background:var(--bg);padding:6px 11px;border-radius:14px;font-weight:600}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.23;letter-spacing:-.035em}
+h1{font-size:21px}h2{font-size:clamp(21px,3vw,28px)}h3{font-size:16px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent);min-width:0}
+button,select{border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:8px 12px;font-size:14px;font-weight:570;min-height:39px;max-width:100%}
+button,summary,select,input{cursor:pointer}
+button:hover,summary:hover{color:var(--accent);border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.primary:hover{background:#5946d3;color:#fff}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input[type=range]{width:100%;margin:0;min-height:25px}
+.stack,main,aside,.panel,.card,.list{display:grid;gap:15px;min-width:0;align-content:start}
+.panel{padding:var(--pad)}
+.layout{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:var(--pad);padding:var(--pad)}
+.spread{justify-content:space-between}
+.controls,.seg{gap:6px}
+.seg button{flex:auto;font-size:13px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.card{border-radius:13px;padding:16px;background:var(--bg);gap:10px}
+.list{gap:0}
+.entry{border-bottom:1px solid var(--line);padding:12px 0}
+.entry:last-child{border:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr));gap:12px}
+.stat{display:grid;gap:4px;color:var(--sub);font-size:13px}
+.stat b{font-size:21px;letter-spacing:-.03em;color:var(--ink);font-weight:620}
+b,output,.num{font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.warn{color:var(--warn)}
+summary{font-weight:620}
+details{border-top:1px solid var(--line);padding-top:12px}
+details p,details .list{font-size:14px;color:var(--sub);margin-top:8px}
+.stage{border-radius:14px;position:relative;overflow:hidden;isolation:isolate;color:white;background:#202322;min-height:260px}
+.art{width:100%;height:100%;object-fit:cover;display:block}
+.stage>.art{position:absolute;inset:0;z-index:-1}
+.caption{position:absolute;inset:auto 0 0;padding:38px 20px 18px;background:linear-gradient(transparent,#000b);color:#fff}
+.caption strong{font:italic 32px Georgia,serif;display:block}
+.rail{background:color-mix(in srgb,var(--sub) 16%,transparent);height:7px;border-radius:8px;overflow:hidden}
+.rail i{background:var(--accent);height:100%;display:block;transition:width .15s}
+.rail.old i{background:var(--sub)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}body{padding:0}.app{border-radius:0;border:none}.tag{margin:0}header>div{max-width:calc(100% - 56px)}}
+@media(max-width:510px){.pair{grid-template-columns:minmax(0,1fr)}.seg button{padding:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}}
+@media(pointer:coarse){button,select,input[type=range],summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<div class="app">
+<header><span class="mark" aria-hidden="true">◩</span><div><div class="eyebrow" id="brand"></div><h1></h1></div><span class="tag" id="scope"></span></header>
+<div id="mount"></div>
+<footer></footer>
+</div>
+<script type="application/json" id="config">{"schema":2,"lang":"en","tool":"launch","project":"Sela","title":"Launch Report","scope":"Offline example · fictional plans","revision":"coffee-1","notice":"Illustrative only. No provider, account or production environment is connected.","launch":{"map":[{"name":"Today","basis":"Sela · local demonstration","tradeoff":"Visitors can try the finder on this device. There is no published destination.","growth":"Decide whether customers need fresh stock counts.","routes":[{"name":"Visit","steps":[{"title":"Local page","access":"Local","detail":"Illustrative products and a simulated cart."},{"title":"Coffee finder","access":"Public","detail":"Visitors browse approved coffees. Cart selections stay on the device."}]}],"changes":["Keep the flavor selection and return path.","Replace example products and confirm the buying journey."]},{"name":"Publish files","basis":"Proposal A · occasional changes","tradeoff":"The owner publishes a fresh catalog after edits. Browsing continues while the editor is offline.","growth":"Revisit if availability must update between releases.","routes":[{"name":"Publish","steps":[{"title":"Catalog editor","access":"Private","detail":"Staff choose the coffees and descriptions. Keep tasting notes in draft until reviewed."},{"title":"Export selection","access":"Operator","detail":"Generate a clean snapshot from approved products only."},{"title":"Release files","access":"Public","detail":"A versioned catalog and artwork. No live inventory or order backend."}]},{"name":"Visit","steps":[{"title":"Release files","access":"Public","detail":"A versioned catalog and artwork. No live inventory or order backend."},{"title":"Coffee finder","access":"Public","detail":"Visitors browse approved coffees. Cart selections stay on the device."}]}],"changes":["Add an approved export step.","Verify a withdrawn coffee disappears from old public paths.","Keep a compatible release for reversal."]},{"name":"Hosted catalog","basis":"Proposal B · frequent changes","tradeoff":"Staff edit online. Live updates add account, uptime and backup responsibilities.","growth":"Watch request bursts and database response time.","routes":[{"name":"Update","steps":[{"title":"Catalog editor","access":"Private","detail":"Staff choose the coffees and descriptions. Keep tasting notes in draft until reviewed."},{"title":"Managed catalog","access":"Private","detail":"Retain changes across restarts and restrict writes to staff."}]},{"name":"Visit","steps":[{"title":"Published feed","access":"Public","detail":"Supply only approved products and current availability."},{"title":"Coffee finder","access":"Public","detail":"Visitors browse approved coffees. Cart selections stay on the device."}]}],"changes":["Move approved records and verify product counts.","Test access, stale stock, interrupted edits and restore."]}],"costs":{"currency":"credits","scenarios":["Current","Expected","Growth","Peak month"],"limits":"Fictional rates per month. Demand assumes 6 MB per visit. Excludes domain, setup and taxes. No live quote.","plans":[{"name":"Capped delivery","base":0,"source":"Illustration only · 1,000 to 10,000 visits at 6 MB each, decimal GB.","terms":"Traffic stops above the included allowance.","meters":[{"name":"Traffic","unit":"GB","included":10,"usage":[6,12,24,60],"policy":"Stop"}]},{"name":"Metered delivery","base":2,"source":"Illustration only · each started 5 GB costs 3 credits.","terms":"Charges can grow with visits.","meters":[{"name":"Traffic","unit":"GB","included":10,"usage":[6,12,24,60],"policy":"Bill","rate":3,"block":5}]}]},"journey":[{"name":"Arrive","action":"Open a shared coffee link on a phone.","expected":"The intended coffee and its price appear.","fallback":"Keep the product name and retry the missing image.","basis":"Planned mobile path · no live URL"},{"name":"Choose","action":"Pick Fruit and explore the result.","expected":"The chosen flavor stays selected on return.","fallback":"Keep the previous selection while products reload.","basis":"Based on the local example"},{"name":"Order","action":"Continue from the cart.","expected":"Show a confirmed outcome before clearing the cart.","fallback":"Check the existing order before sending again.","basis":"Proposed only · no order service"}],"audit":{"target":"Sela · proposed storefront","complete":false,"operation":"Planning only. No release attempted.","recovery":"Retain the previous files. Reconcile any accepted orders before changing versions.","followup":"The operator should verify a deep link and the cart after a release.","checks":[{"name":"Catalog navigation","required":true,"revision":"coffee-1","freshness":"Current","result":"Pass","evidence":"Simulated","proof":"Illustrative local visit. Production routing is unknown.","next":"Open a deep link on the candidate."},{"name":"Order confirmation","required":true,"revision":"coffee-1","freshness":"Current","result":"Fail","evidence":"Simulated","proof":"In this scenario the cart has no checkout destination.","next":"Connect an approved test destination or revise the release scope."},{"name":"Sharing image","required":false,"revision":"coffee-1","freshness":"Current","result":"Pending","evidence":"Untested","proof":"No sharing card reviewed.","next":"Check the public crop."}]}}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('config').textContent);
+const t=s=>Object.hasOwn(data.labels||{},s)?data.labels[s]:s;
+const mount=document.getElementById('mount'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function el(tag,cls='',...kids){
+ const n=document.createElement(tag);n.className=cls;n.append(...kids);return n;
+}
+const box=(cls,...kids)=>el('div',cls,...kids);
+const txt=(s,cls='')=>el('p',cls,t(s));
+const heading=s=>el('h3','',t(s));
+const live=()=>{const n=box('muted');n.setAttribute('role','status');return n};
+const fmt=n=>n.toLocaleString(data.lang,{maximumFractionDigits:3});
+function button(s,action,cls=''){
+ const b=el('button',cls,t(s));b.type='button';b.onclick=action;return b;
+}
+function controls(label,options,at,change){
+ const group=box('seg');group.setAttribute('role','group');group.setAttribute('aria-label',t(label));
+ const select=i=>Array.from(group.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ options.forEach((s,i)=>group.append(button(s,()=>{select(i);change(i)})));
+ select(at);group.select=select;return group;
+}
+function dropdown(name,options,index,change){
+ const s=el('select');options.forEach((o,i)=>s.add(new Option(t(o),i)));s.selectedIndex=index;
+ s.onchange=()=>change(s.selectedIndex);return el('label','',t(name),s);
+}
+const stats=(...rows)=>box('stats',...rows.map(([k,v])=>box('stat',t(k),el('b','',String(v)))));
+const line=(k,v,cls='')=>box('spread entry',el('span','',t(k)),el('b',cls,String(v)));
+const info=(label,...items)=>el('details','',el('summary','',t(label)),...items.map(x=>txt(x)));
+const rail=(v,cls='')=>{const n=box('rail '+cls,el('i'));n.fill=x=>n.firstChild.style.width=Math.max(0,Math.min(1,x))*100+'%';n.fill(v);return n};
+const layout=()=>{const main=el('main'),side=el('aside');mount.append(box('layout',main,side));return [main,side]};
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const mod=(x,n)=>(x%n+n)%n;
+const assets=data.media||[];
+// Draw original example products locally. An adapter can supply embedded image variants.
+function art(i,tier=1){
+ const a=assets[mod(i,assets.length)];
+ const n=el('img','art');n.alt=a.name;n.draggable=false;n.decoding='async';
+ if(a.images){n.src=a.images[tier];return n}
+ const c=document.createElement('canvas');c.width=[200,480,900][tier];c.height=c.width*.75;
+ const g=c.getContext('2d'),pal=[['#cad4b2','#254f3f','#f7d274'],['#dfa682','#933f2d','#f8dac3'],['#adbfdb','#273960','#eabde0'],['#efd492','#944b23','#efdcae']][mod(i,4)];
+ g.scale(c.width/600,c.width/600);
+ const bg=g.createLinearGradient(0,0,600,450);bg.addColorStop(0,pal[0]);bg.addColorStop(1,pal[2]);g.fillStyle=bg;g.fillRect(0,0,600,450);
+ g.save();g.translate(297,223);g.rotate(-.12+mod(i,4)*.07);
+ g.shadowColor='#24120955';g.shadowBlur=c.width*.035;g.shadowOffsetX=c.width*.05;g.shadowOffsetY=c.width*.05;
+ g.fillStyle=pal[1];g.fillRect(-106,-163,212,325);g.shadowColor='transparent';
+ g.fillStyle='#ffffff24';g.fillRect(-106,-162,212,17);g.fillRect(-106,145,212,16);
+ g.fillStyle=pal[2];g.beginPath();g.arc(0,-24,70,0,Math.PI*2);g.fill();
+ g.strokeStyle=pal[1];g.lineWidth=2;
+ for(let j=0;j<11;j++){g.beginPath();g.ellipse(0,-24,68,6+j*5,.04*j,0,Math.PI*2);g.stroke()}
+ g.textAlign='center';g.font='italic 35px Georgia';g.fillStyle='#fff';g.fillText(data.project,0,89,176);
+ g.font='14px system-ui';g.fillText(a.name,0,119,178);g.restore();
+ n.src=c.toDataURL('image/png');return n;
+}
+document.documentElement.lang=data.lang;
+document.title=data.project+' · '+t(data.title);
+document.querySelector('h1').textContent=t(data.title);
+document.querySelector('#brand').textContent='Web Reframe  /  '+data.project;
+document.querySelector('#scope').textContent=data.scope;
+document.querySelector('footer').textContent=data.notice;
+
+// Same calculations in Node and the offline report. No external operations.
+function priceScenario(plan,index){
+ const rows=plan.meters.map(m=>{
+  const used=m.usage[index],unknown=used===null||m.included===null;
+  const over=unknown?null:Math.max(0,used-m.included);
+  const state=unknown?'Unknown':!over?'Within allowance':m.policy;
+  let fee=over===0?0:null;
+  if(over>0&&m.policy==='Bill'){
+   // Count whole billing blocks using common decimal units, even at exact boundaries.
+   const parts=[used,m.included,m.block].map(value=>{
+    const [digits,e='0']=String(value).split('e');
+    return [BigInt(digits.replace('.','')),Number(e)-(digits.split('.')[1]?.length||0)];
+   });
+   const exponent=Math.min(...parts.map(p=>p[1]));
+   const [usage,quota,block]=parts.map(([n,e])=>n*10n**BigInt(e-exponent));
+   fee=Number((usage-quota+block-1n)/block)*m.rate;
+  }
+  return {name:m.name,used,state,fee,remaining:unknown?null:Math.max(0,m.included-used)};
+ });
+ const subtotal=rows.reduce((sum,r)=>sum+(r.fee??0),plan.base??0);
+ const incomplete=plan.base===null||rows.some(r=>r.fee===null);
+ const status=rows.some(r=>r.state==='Stop')?'Capacity exceeded':incomplete?'Incomplete estimate':'Modeled estimate';
+ return {rows,subtotal,status};
+}
+function preflight(audit,revision,findings=[]){
+ const required=audit.checks.filter(r=>r.required).concat(findings.filter(r=>r.priority==='Required'));
+ if(required.some(r=>r.revision===revision&&r.freshness==='Current'&&r.result==='Fail'))return 'Blocked';
+ if(!audit.complete||!audit.checks.some(r=>r.required))return 'Partial audit';
+ if(required.some(r=>r.revision!==revision||r.freshness!=='Current'||r.result!=='Pass'||r.evidence!=='Verified'))return 'Needs verification';
+ return 'Required checks passed';
+}
+
+function renderLaunch(root){
+ const {map,costs,audit,journey}=data.launch;
+ const out=box('stack'),status=live();
+ const options=[];
+ function add(label,render){options.push({label,render})}
+ const tip=(title,detail)=>box('card',heading(title),txt(detail));
+ if(map)add('Architecture',()=>{
+  const view=box('stack');
+  function draw(index){
+   const m=map[index],paths=box('stack');
+   view.replaceChildren(box('card',txt(m.basis,'muted'),heading(m.name),txt(m.tradeoff)));
+   function path(i){
+    const steps=m.routes[i].steps;
+    const nodes=box('stack'),detail=box('card');
+    nodes.style.gap='4px';
+    function selectStep(j){
+     Array.from(nodes.querySelectorAll('button')).forEach((b,k)=>b.setAttribute('aria-pressed',j===k));
+     const s=steps[j];
+     detail.replaceChildren(txt(s.access,'muted'),heading(s.title),txt(s.detail));
+     status.textContent=t(m.name)+' / '+t(m.routes[i].name)+' / '+t(s.title)
+    }
+    steps.forEach((s,j)=>{
+     const b=button('',()=>selectStep(j),'spread');
+     b.append(el('span','',String(j+1).padStart(2,'0')+'   '+t(s.title)),el('span','muted',t(s.access)));
+     if(j){const arrow=box('muted','↓');arrow.style.paddingLeft='20px';arrow.setAttribute('aria-hidden','true');nodes.append(arrow)}
+     nodes.append(b)
+    });
+    paths.replaceChildren(box('pair',nodes,detail));selectStep(0);
+   }
+   view.append(controls('Data flow',m.routes.map(r=>r.name),0,path),paths,info('Migration',...m.changes),info('Growth',m.growth));path(0);
+  }
+  function compare(){
+   view.replaceChildren(...map.map(m=>box('card',heading(m.name),txt(m.tradeoff),line('Growth',m.growth),info('Migration',...m.changes))));
+   status.textContent=t('Compare');
+  }
+  const names=map.map(m=>m.name);
+  if(map.length>1)names.push('Compare');
+  out.append(controls('Architecture',names,0,i=>i===map.length?compare():draw(i)),view);
+  draw(0)
+ });
+ if(costs)add('Cost & growth',()=>{
+  const view=box('stack');
+  const decimal=n=>n===null?t('Unknown'):n.toLocaleString(data.lang,{maximumSignificantDigits:10});
+  const amount=n=>n===null?t('Unknown'):decimal(n)+' '+costs.currency;
+  function change(i){
+   const cards=box(costs.plans.length===1?'stack':'pair');
+   view.replaceChildren(txt(costs.limits,'muted'),cards);
+   const report=[];
+   for(const plan of costs.plans){
+    const {rows,subtotal,status:state}=priceScenario(plan,i);
+    const price=amount(subtotal);
+    const card=box('card',box('spread',heading(plan.name),el('b',state==='Modeled estimate'?'muted':'warn',t(state))),
+     txt('Known monthly subtotal','muted'),el('h2','',price),line('Base',amount(plan.base)));
+    report.push(t(plan.name)+' · '+t(state)+' · '+price);
+    rows.forEach((r,j)=>{
+     const m=plan.meters[j],bar=rail(m.included?r.used/m.included:r.used?1:0);
+     const label=decimal(r.used)+' / '+decimal(m.included)+' '+m.unit;
+     const section=box('stack',line(r.name,label));
+     if(r.used!==null&&m.included!==null)section.append(bar);
+     const outcome=r.state==='Stop'?'Demand above cap':r.state==='Bill'?'Extra charge':r.state;
+     const value=r.state==='Stop'?decimal(r.used-m.included)+' '+m.unit:amount(r.fee);
+     section.append(box('spread',txt(outcome,r.state==='Within allowance'?'muted':'warn'),el('b','',value)));
+     if(m.policy==='Bill')section.append(txt(amount(m.rate)+' / '+decimal(m.block)+' '+m.unit,'muted'));
+     if(r.remaining!==null)section.append(txt(t('Remaining')+' · '+decimal(r.remaining)+' '+m.unit,'muted'));
+     card.append(section)
+    });
+    card.append(txt(plan.terms),info('Source and assumptions',plan.source));cards.append(card)
+   }
+   status.textContent=t(costs.scenarios[i])+' · '+report.join(' / ')
+  }
+  out.append(controls('Demand',costs.scenarios,0,change),view);change(0)
+ });
+ if(journey)add('Launch walkthrough',()=>{
+  const view=box('stack');
+  function change(i){
+   const s=journey[i];
+   view.replaceChildren(txt(s.basis,'muted'),tip(s.name,s.action),box('pair',tip('Expected',s.expected),tip('If interrupted',s.fallback)));
+   status.textContent=(i+1)+' / '+journey.length+' · '+t(s.name)
+  }
+  out.append(txt('Offline rehearsal only. No action is sent.','muted'),controls('Journey',journey.map(j=>j.name),0,change),view);change(0)
+ });
+ if(audit)add('Release checks',()=>{
+  const related=(data.findings||[]).filter(r=>r.priority==='Required').map(r=>({...r,required:true,name:t(r.module)+' · '+r.title,proof:r.actual,next:r.next||r.limit}));
+  const checks=[...audit.checks,...related];
+  const state=preflight(audit,data.revision,related),view=box('stack');
+  const unresolved=r=>r.result!=='Pass'||r.evidence!=='Verified'||r.freshness!=='Current'||r.revision!==data.revision;
+  function change(i){
+   const rows=checks.filter(r=>!i||unresolved(r)&&(i===1||r.required));
+   view.replaceChildren(...rows.map(r=>{
+    const item=box('card',box('spread',heading(r.name),el('b',unresolved(r)?'warn':'good',t(unresolved(r)&&r.result==='Pass'?'Needs verification':r.result))),
+     txt([t(r.required?'Required':'Optional'),t(r.evidence),t(r.freshness),r.revision].join(' · '),'muted'),
+     txt(r.proof),info('Next step',r.next));
+    return item
+   }));
+   if(!rows.length)view.append(txt('No matching checks'));
+   status.textContent=rows.length+' / '+checks.length+' · '+t(state)
+  }
+  out.append(box('card',txt(audit.target,'muted'),el('h2',state==='Required checks passed'?'good':'warn',t(state)),
+   txt('For the stated preflight only. No deployment or approval is implied.','muted')),
+   controls('Filter checks',['All','Open','Open required'],0,change),view,
+   tip('Operation record',audit.operation),tip('Recovery',audit.recovery),tip('After launch',audit.followup));change(0)
+ });
+ const open=i=>{out.replaceChildren();options[i].render()};
+ root.append(txt(data.project+'  /  '+data.revision,'muted'));
+ if(options.length>1)root.append(controls('Launch tools',options.map(o=>o.label),0,open));
+ root.append(out,status);open(0)
+}
+
+const review=el('main','panel');
+mount.append(review);
+renderLaunch(review);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+test-results/
+node_modules/
+.web-reframe/
+.agents/
+.claude/
+.env
+.env.*
+*.local
+*.log
+*.pem
+*.key
+*.zip
+dist/
+__pycache__/
+.DS_Store
+Thumbs.db

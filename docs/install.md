@@ -1,0 +1,40 @@
+# Install Web Reframe
+
+A browser and Node are optional for the core instructions. Use a trusted package. A skill can contain executable code. Review it before running helpers.
+
+## Manual installation
+
+1. Open your website's project folder. Create its skill directory if missing. Use the table below for project-local installs.
+2. Copy the **folder containing SKILL.md** with its license, references, assets, scripts and metadata. In the repository it is [skills/web-reframe](../skills/web-reframe/). In the skill ZIP it is the folder directly inside the archive.
+3. Confirm the final path. Avoid a second nested web-reframe folder. Start a new session in the website project.
+
+| Host documentation | Entry file | First prompt |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/web-reframe/SKILL.md` | `$web-reframe Suggest a phone alternative to hover. No files.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/web-reframe/SKILL.md` | `/web-reframe Suggest a phone alternative to hover. No files.` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/web-reframe/SKILL.md` | `/web-reframe Suggest a phone alternative to hover. No files.` |
+
+A good first answer describes a concrete touch interaction without changing files. To verify discovery, check the host's skills list or command picker too. A plausible answer alone cannot establish discovery. Other [Agent Skills](https://agentskills.io/specification) clients have their own discovery settings.
+
+## Optional installer
+
+Use the full repository with Node 20 or newer. Run from its root. Choose codex, claude or antigravity. Quote paths with spaces. The project folder must already exist.
+
+```sh
+node scripts/install.mjs codex "D:/Sites/My Site" --dry-run
+node scripts/install.mjs codex "D:/Sites/My Site"
+node scripts/install.mjs codex "D:/Sites/My Site" --check
+```
+
+On macOS or Linux use a path such as `"/home/alex/sites/my-site"`. The first command previews the destination, the second writes a new project copy, and the third checks file contents against this release. A successful check verifies files only. This tool never fetches packages, starts a model, grants permissions or changes global settings. It refuses links in the destination skill path, extra files and different versions. For an interrupted copy inspect the partial directory before retrying.
+
+## If something is missing
+
+- **No command** — confirm the workspace, path, capitalization and host settings. Remote sessions need the skill in their own workspace. Avoid duplicate copies of the same name. When direct file reading is supported, ask the agent to follow the installed SKILL.md explicitly.
+- **No browser** — provide a description, screenshots or a short clip. A still cannot show timing. An agent with native browser access may have everything it needs. [Observation options](../skills/web-reframe/references/observe.md) explain optional Playwright support.
+- **No Node** — copy manually. Use the ready-made HTML examples or request a text explanation. The optional composers require Node. The Python release script is for maintainers.
+- **Private notes** — keep working files and generated evidence outside the published website. Add private paths to your project's ignore rules where appropriate. This installer never edits your project settings.
+
+## Upgrade or remove
+
+Back up your customizations outside the skills directory. Review the [changes](../CHANGELOG.md), move the old skill folder aside, install the new version and reapply only intentional changes. Keep existing private records and matching Lab drafts. To uninstall, remove only the installed skill folder after checking it contains no work you want to keep. Codex and Antigravity may share that folder. Restart the session.

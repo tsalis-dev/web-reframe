@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Reframe"
+  short_description: "Turn website references into original sites"
+  default_prompt: "Use $web-reframe to help me describe what I like about a website and adapt it to my own project."
