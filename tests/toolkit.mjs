@@ -1,3 +1,4 @@
+import {fixture} from './fixtures/tools.mjs';
 import {strict as assert} from 'node:assert';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -42,8 +43,12 @@ for(const [guide,k] of [['toolkit','scalability'],['project-report','project-rep
 }
 for(const key of names){
  const json=file(key+'.json'),html=file(key+'.html');
- tool('--extract',key,json);tool(key,json,html);
- assert.deepEqual(await readFile(html),await readFile(join(skill,'assets',key+'.html')));
+ const blank=file(key+'-starter.json');
+ tool('--init',key,blank);
+ assert.equal(JSON.parse(await readFile(blank,'utf8')).project,'');
+ assert.throws(()=>tool(key,blank,file('empty.html')));
+ await writeFile(json,JSON.stringify(fixture(key)));
+ tool(key,json,html);
  configs[key]=JSON.parse(await readFile(json,'utf8'));
  assert.throws(()=>tool(key,json,html));
 }
@@ -142,5 +147,5 @@ try{
  await goto('custom');assert.match(await text(),/Resumen/);assert.match(await text(),/Needs attention/);
  assert.equal(await p.evaluate(()=>window.BAD),undefined);
  await click('Performance');assert.match(await text(),/Pending/);
- assert.deepEqual(errors,[]);console.log('Recovery, rehearsal, selection, archived fidelity, freshness, localization and offline checks passed')
+ assert.deepEqual(errors,[]);console.log('Recovery, rehearsal, selection, synthetic fidelity, freshness, localization and offline checks passed')
 }finally{await b.close()}

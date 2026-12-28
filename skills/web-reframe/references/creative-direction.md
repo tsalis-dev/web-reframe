@@ -2,6 +2,12 @@
 
 Use this when translating references into an original design or deciding what to explore next. Read only the relevant project notes. Follow [Adaptive Discovery](discovery.md) for ambiguous requests.
 
+## Creative independence
+
+Before opening a template, identify the effect worth carrying over and why it helps this audience. Use representative content length, media proportions and real input constraints to choose layout, type, color and motion. If no reference is available, use the task and permitted content. Existing project decisions take precedence over tool defaults.
+
+Derive each option from a distinct visitor action or information priority. Choose controls only for meaningful variables. Leave unneeded fields out. Keep reviewer chrome separate from the visitor stage. Run a final check with the controls hidden. Can every prominent choice be traced back to this project? Remove accidental sample content and visual conventions that came only from a tool. Never export the review shell as a production page.
+
 ## Find the decision
 
 1. Name one visitor, one task and one observable result. “Find a class after work, inspect it, then return without losing the time filter.” Reuse established answers. If the task is uncertain, propose a reversible assumption or ask one question that changes the design.

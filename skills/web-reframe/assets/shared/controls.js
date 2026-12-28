@@ -30,25 +30,17 @@ const layout=()=>{const main=el('main'),side=el('aside');mount.append(box('layou
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const mod=(x,n)=>(x%n+n)%n;
 const assets=data.media||[];
-// Draw original example products locally. An adapter can supply embedded image variants.
+// An absent sample carries no invented visual content.
 function art(i,tier=1){
  const a=assets[mod(i,assets.length)];
+ if(!a.images){
+  const n=box('art placeholder',t('No image supplied'));
+  n.setAttribute('role','img');
+  n.setAttribute('aria-label',a.name+' · '+t('No image supplied'));
+  return n;
+ }
  const n=el('img','art');n.alt=a.name;n.draggable=false;n.decoding='async';
- if(a.images){n.src=a.images[tier];return n}
- const c=document.createElement('canvas');c.width=[200,480,900][tier];c.height=c.width*.75;
- const g=c.getContext('2d'),pal=[['#cad4b2','#254f3f','#f7d274'],['#dfa682','#933f2d','#f8dac3'],['#adbfdb','#273960','#eabde0'],['#efd492','#944b23','#efdcae']][mod(i,4)];
- g.scale(c.width/600,c.width/600);
- const bg=g.createLinearGradient(0,0,600,450);bg.addColorStop(0,pal[0]);bg.addColorStop(1,pal[2]);g.fillStyle=bg;g.fillRect(0,0,600,450);
- g.save();g.translate(297,223);g.rotate(-.12+mod(i,4)*.07);
- g.shadowColor='#24120955';g.shadowBlur=c.width*.035;g.shadowOffsetX=c.width*.05;g.shadowOffsetY=c.width*.05;
- g.fillStyle=pal[1];g.fillRect(-106,-163,212,325);g.shadowColor='transparent';
- g.fillStyle='#ffffff24';g.fillRect(-106,-162,212,17);g.fillRect(-106,145,212,16);
- g.fillStyle=pal[2];g.beginPath();g.arc(0,-24,70,0,Math.PI*2);g.fill();
- g.strokeStyle=pal[1];g.lineWidth=2;
- for(let j=0;j<11;j++){g.beginPath();g.ellipse(0,-24,68,6+j*5,.04*j,0,Math.PI*2);g.stroke()}
- g.textAlign='center';g.font='italic 35px Georgia';g.fillStyle='#fff';g.fillText(data.project,0,89,176);
- g.font='14px system-ui';g.fillText(a.name,0,119,178);g.restore();
- n.src=c.toDataURL('image/png');return n;
+ n.src=a.images[tier];return n;
 }
 document.documentElement.lang=data.lang;
 document.title=data.project+' · '+t(data.title);

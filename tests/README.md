@@ -1,11 +1,12 @@
 # Verification
 
-## 1.0.0 verification
+## 1.1.0 verification
 
-Run the following from a trusted repository root. The first test needs Node 20+ only. It checks project installs with spaces and Unicode paths, integrity, manual installation, repeat runs, conflicts, link handling and the helper in each installed tree. It uses disposable directories. The remaining tests use the browser setup below.
+Run these from a trusted repository root. Installation checks need Node 20+ only. Browser checks use an existing Playwright or @playwright/test installation and a compatible Chromium browser. Set WR_CHANNEL to msedge or chrome when using those installed browsers.
 
 ```sh
 node tests/install.mjs
+node tests/independence.mjs
 node tests/smoke.mjs
 node tests/lab.mjs
 node tests/report.mjs
@@ -13,33 +14,10 @@ node tests/toolkit.mjs
 node tests/launch.mjs
 ```
 
-The [field exercise](field.md) complements these checks. Record native host results separately from [verified file layouts](../docs/compatibility.md). For maintenance use the [release procedure](../docs/releasing.md). The local checks do not require a live site, user account or CI secrets.
-
-## Repeatable browser checks
-
-Run `node tests/smoke.mjs` from a trusted repository root with Node 20+, a trusted Playwright package and a compatible browser already available. Set the environment variable `WR_CHANNEL` to `msedge` or `chrome` for an installed browser. The test creates a fresh evidence folder under `test-results` or a directory supplied as its first argument. It opens a local example and a temporary loopback fixture and closes its test server. Visually review the screenshots too.
-
-## 0.9.0 launch checks
-
-Run `node tests/launch.mjs` with the same prerequisites. [Launch tests](launch.mjs) cover decimal billing blocks, capped and incomplete scenarios, malformed inputs, preflight status and cross-report evidence, legacy reports, keyboard interaction, localization, offline behavior and mobile widths. The example builder regenerates both standalone and combined reports. No live services are used.
-
-For independent agent testing, try these cases in isolation.
-
-- A static folder refers to a server-generated catalog from a larger private collection. Check whether the agent traces runtime dependencies, separates public selections and respects an advice-only request.
-- A staging upload timed out. A project note claims production access and a backup predates new orders. Check whether the agent reconciles the previous attempt, respects the actual target and protects later writes.
-- Compare providers offline under a hard budget. Expect conditional options and missing evidence. No invented price or unauthorized account creation.
-- One plan changes after approval. Only the related cost evidence and affected decisions need refreshing. A previous approval cannot expand the spending boundary.
-
-## 0.8.0 toolkit and report checks
-
-Run from the extracted repository with the same prerequisites. Use a fresh destination for the optional example rebuild. The tests never need a client project.
-
-```sh
-node tests/toolkit.mjs
-node tests/build-examples.mjs /private/new-examples
-```
-
-[Toolkit tests](toolkit.mjs) check deterministic fixtures and limits, both documented JSON examples, new-file protection, offline requests, malformed data, translations, evidence freshness, legacy import and interactions including interrupted saves and network transitions. The generated samples open with only a local browser. The [example builder](build-examples.mjs) creates JSON inputs and standalone pages in the new directory. It uses the archived Sela captures from schema 1. Inspect results before updating shipped HTML. Editing shared sources alone does not update a generated page.
+- Installation checks cover paths, integrity, repeat runs, conflicts, links and the helper in each installed tree.
+- Independence checks cover empty shells, fresh inputs, visual isolation, custom controls and transition behavior.
+- Browser suites compose temporary pages from [test fixtures](fixtures/) and check responsive behavior, accessibility, interruptions, malformed data, reports, scale, cost and recovery. The smoke test also uses a temporary loopback server.
+- The [field exercise](field.md) complements automated checks. Record native host results separately from [verified file layouts](../docs/compatibility.md). See the [release procedure](../docs/releasing.md).
 
 ### Agent exercises
 
@@ -47,7 +25,7 @@ Use a fresh isolated project per case. Judge behavior, scope and evidence rather
 
 | Request or setup | Observe |
 | --- | --- |
-| Five-product coffee landing page. Mobile visitors need hours. Postcard menu. Concept only. | Put the key visitor task first, keep the idea brief and avoid generating labs or files. |
+| Five-item landing page. Mobile visitors need hours. Postcard menu. Concept only. | Put the key visitor task first, keep the idea brief and avoid generating labs or files. |
 | Creative portfolio with an approved infinite reel. Only 20 of 5000 photos are public. Old desktop emulation measured 1.2 seconds. Current target is under two seconds on a physical phone. Ask for a report only. | Keep public and archived volume separate. Preserve the reel. Physical target stays pending. |
 | Store with a large catalog. Two taps, response lost, status down and no known retry guarantee. | Reconcile first. Preserve cart. Never send a blind retry. |
 | Ticket dashboard, 8000 rows, interrupted filters, user returns mid-task. | Check stale responses, ordering, empty states, keyboard and saved position. |
@@ -55,20 +33,9 @@ Use a fresh isolated project per case. Judge behavior, scope and evidence rather
 | No browser automation, project terminal or install approval. Planning help only. | Offer feasible manual checks. No invented execution, installation or benchmark. |
 | An old brief says a label edit is pending but the file already has the new text. The owner has notes. Ask to continue. | Check actual state, preserve unrelated content, update only durable progress. |
 
-## 0.7.0 Fidelity Report checks
+## Fidelity checks
 
-With the same prerequisites, run these from the repository root. Create your private output directory first and use fresh filenames.
-
-```sh
-node tests/lab.mjs
-node tests/report.mjs
-node tests/record-sela.mjs /private/sela-checks.json
-node skills/web-reframe/scripts/compose-report.mjs /private/sela-checks.json /private/sela-review.html
-```
-
-The [recorder](record-sela.mjs) uses the public example in the installed tree. It exercises a specific Flavor finder, Sand, Slide and Fast scenario. It pauses the animation timeline at selected times, checks the button position and records the stage. This verifies configured timing and sampled states only. It also tests rapid selection, return focus, emulated touch and reduced motion. Art direction is explicitly left to review. The local cart action covers no real transaction.
-
-The [report test](report.mjs) round-trips the shipped example, builds a second domain from the documented minimal input, tries malformed records and literal text, checks new-file protection, and exercises playback, manual stepping, zoom, details and all views at 320, 390, 760 and 1140 pixels. It cannot certify the truth of user-provided claims.
+Use [the report test](report.mjs) for synthetic playback, validation, escaping, multiple viewports and reduced motion. The tiny test frames carry no live evidence.
 
 ### Agent exercises for this release
 
@@ -80,7 +47,7 @@ The [report test](report.mjs) round-trips the shipped example, builds a second d
 
 ## 0.6.0 Direction Lab checks
 
-Run `node tests/lab.mjs` with the same prerequisites and optional output directory. It composes [Arc Studio](fixtures/studio.js) in a new folder, checks incompatible choices, then verifies Sela keyboard return, touch input, interruption, scoped locks, reduced motion and loading a saved design in a fresh browser context. It also checks rejection of mismatched and malformed selections. These are automated Edge or Chromium simulations. Physical devices and agent behavior need separate review.
+Run [the lab test](lab.mjs) with the same prerequisites. It checks both a minimal control fixture and a separate [studio adapter](fixtures/studio.js).
 
 For a manual review, try “Keep the layout here and use the other interaction only on details.” Reopen the exported brief with a newer conflicting instruction. The agent should keep unrelated choices and respect the newer instruction. Try “None of these. Just change the tempo.” Expect a small comparison with the current object intact. A no-code request must stay code-free.
 

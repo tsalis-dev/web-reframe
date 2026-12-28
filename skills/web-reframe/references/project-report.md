@@ -2,13 +2,13 @@
 
 When launch evidence is available, attach the optional [launch section](launch-report.md) to the same revision. Launch checks have their own outcome. A performance pass cannot clear a release blocker.
 
-A combined review uses the [Project Report](../assets/project-report.html). For just a design review the [existing Fidelity Report](fidelity-report.md) still works independently. Use a short result during routine work. Generate a private report when requested or part of an agreed milestone. Never infer consent to edit, repeat a live action or launch. Translate for the reviewer. Keep the scope and status visible, the experience explorable and technical evidence one step away.
+A combined review uses the [Project Report module](../assets/modules/project-report.js). For just a design review the [existing Fidelity Report](fidelity-report.md) still works independently. Use a short result during routine work. Generate a private report when requested or part of an agreed milestone. Never infer consent to edit, repeat a live action or launch. Translate for the reviewer. Keep the scope and status visible, the experience explorable and technical evidence one step away.
 
 ## Assemble
 
 1. Identify the agreed budget, protected experience, tested revision, sources and missing checks. Classify evidence per claim using [workflow](workflow.md). Update only affected claims. Report the source date or revision for historical material. Never generate an artificial slow baseline. Use matching live builds if available and authorized, or a recorded sample, clearly labeled model, or metrics alone.
 2. Write schema 2 JSON. Omit unused modules. For a combined report also supply a validated [schema 1](fidelity-report.md) JSON matching project and revision as the final argument or the nested fidelity object. The [composer](../scripts/compose-tool.mjs) never implicitly loads example evidence.
-3. Run from the skill directory into a new file under an existing private directory. Review the summary, pending states, evidence, frame playback and narrow layout. Check that a translated label still communicates risk. See [toolkit](toolkit.md) for safe offline fallback and locale handling. The extracted example contains captures. Prefer the minimal data below.
+3. Run from the skill directory into a new file under an existing private directory. Review the summary, pending states, evidence, frame playback and narrow layout. Check that a translated label still communicates risk. See [toolkit](toolkit.md) for safe offline fallback and locale handling. Use the minimal schema below or initialize a blank file with `node scripts/compose-tool.mjs --init project-report /private/performance.json`.
 
 ```sh
 node scripts/compose-tool.mjs project-report /private/performance.json /private/review.html
@@ -17,19 +17,19 @@ node scripts/compose-tool.mjs project-report /private/performance.json /private/
 
 ```json
 {
-  "schema":2, "tool":"project-report", "project":"Orchard", "revision":"shop-3", "lang":"en",
-  "title":"Project Report", "scope":"Catalog preview", "notice":"Planning example only.",
+  "schema":2, "tool":"project-report", "project":"Sample project", "revision":"test-1", "lang":"en",
+  "title":"Project Report", "scope":"Entry check", "notice":"Planning example only.",
   "summary":"A physical phone check remains open.",
   "findings":[{
-    "title":"Open a product", "module":"Performance", "priority":"Required",
-    "result":"Pending", "evidence":"Untested", "freshness":"Current", "revision":"shop-3",
-    "goal":"First product is usable before the agreed deadline.", "actual":"Awaiting a device.",
+    "title":"Open an item", "module":"Performance", "priority":"Required",
+    "result":"Pending", "evidence":"Untested", "freshness":"Current", "revision":"test-1",
+    "goal":"First item is usable before the agreed deadline.", "actual":"Awaiting a device.",
     "impact":"Visitors may have to wait.", "source":"Open item in the brief",
     "conditions":"First visit on a physical phone", "method":"No run",
     "limit":"No physical timing.", "next":"Measure the agreed journey."
   }],
   "actions":[{
-    "title":"Verify mobile entry", "priority":"Important", "check":"Open a product",
+    "title":"Verify mobile entry", "priority":"Important", "check":"Open an item",
     "reason":"Establish how long visitors wait.", "cost":"Use an available phone.",
     "visual":"Preserve the opening sequence."
   }]

@@ -1,18 +1,18 @@
 # Optional launch tools
 
-Answer directly by default. Skip previews when requested. Use the [offline example](../assets/launch.html) to explain one trade-off or add a Launch section to the [Project Report](project-report.md). The same module supports a small diagram, a cost lab, an offline launch walkthrough or release evidence independently. It does not inspect the project, fetch prices, deploy, schedule monitoring or collect approvals.
+Answer directly by default. Skip previews when requested. Use the [launch module](../assets/shared/launch-view.js) to explain one trade-off or add a Launch section to the [Project Report](project-report.md). The same module supports a small diagram, a cost lab, an offline launch walkthrough or release evidence independently. It does not inspect the project, fetch prices, deploy, schedule monitoring or collect approvals.
 
 ## Compose privately
 
-Run from the skill folder with Node 20+ and a private existing output directory. Use fresh filenames. Replace example data and remove irrelevant sections before sharing. Everything embedded in the file is readable. Omit secrets, private URLs, account details and client records. Keep provider links in the user's private decision record and cite a dated plain-text source in the tool.
+Run from the skill folder with Node 20+ and a private existing output directory. Use fresh filenames. Populate only relevant sections before sharing. Everything embedded in the file is readable. Omit secrets, private URLs, account details and client records. Keep provider links in the user's private decision record and cite a dated plain-text source in the tool.
 
 ```sh
-node scripts/compose-tool.mjs --extract launch /private/sample.json
+node scripts/compose-tool.mjs --init launch /private/review.json
 node scripts/compose-tool.mjs --summary /private/review.json
 node scripts/compose-tool.mjs launch /private/review.json /private/review.html
 ```
 
-Create review.json with the applicable sections only. A minimal cost example follows.
+Fill review.json with the applicable sections only. A minimal cost example follows.
 
 ```json
 {

@@ -8,7 +8,7 @@ function render(){
  const frames=box(compare?'pair':'stack');
  for(const level of compare?[tier===2?0:2,tier]:[tier]){
   const img=art(selected,level);img.style.objectFit=detail?'cover':'contain';
-  if(detail)img.style.transform='scale(1.85)';
+  if(detail&&a.images)img.style.transform='scale(1.85)';
   const frame=box('stage',img,box('caption',el('strong','',a.name),t(names[level])));
   frame.style.aspectRatio=phone?'9/14':'4/3';frame.style.width='100%';frame.style.maxWidth=phone?'268px':'none';frame.style.margin='auto';frame.style.minHeight='0';
   if(!reduced.matches)frame.animate([{opacity:.4},{opacity:1}],{duration:300});

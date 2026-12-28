@@ -22,7 +22,7 @@ Bring a link, a clip, a screenshot or just a description. Use your own language.
 
 ## Install
 
-[Download the repository](https://github.com/tsalis-dev/web-reframe/archive/refs/heads/main.zip), unzip it and copy the entire [`skills/web-reframe`](skills/web-reframe/) folder into your website project.
+[Download the repository](https://github.com/tsalis-dev/web-reframe/archive/refs/heads/main.zip), unzip it and copy the entire [`skills/web-reframe`](skills/web-reframe/) folder into your website project. If you are upgrading from 1.0, [replace the old folder](docs/install.md#upgrade-or-remove) to avoid leaving old demos behind.
 
 | Agent | Copy into | Start with |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Take that single scroll step.
 3. **Choose.** Try a small interactive comparison if the difference is hard to describe. Already know what you want? Delegate the details and skip the preview.
 4. **Build and verify.** Once you approve the build, the agent implements the interaction and repeats the original check. It reports what it tested, what changed and what still needs a real device.
 
-The design direction comes from your content, audience and choices. Web Reframe has no default visual style.
+The design direction comes from your content, audience and choices. The review tools start empty. Your agent creates the page and its controls for this project.
 
 ## Prompts to try
 

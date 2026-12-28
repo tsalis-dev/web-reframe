@@ -1,3 +1,4 @@
+import {checks} from './fixtures/checks.mjs';
 // Validate offline report behavior and data-only reuse in another domain.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -16,17 +17,20 @@ const dir=await mkdtemp(join(base,'report-'));
 console.log('Evidence folder',dir);
 const file=name=>join(dir,name);
 const compose=(...args)=>promisify(execFile)(process.execPath,[join(root,'scripts','compose-report.mjs'),...args]);
-const shipped=join(root,'assets','fidelity-report.html');
-await compose('--extract',file('example.json'));
-await compose(file('example.json'),file('copy.html'));
-assert.equal(await readFile(file('copy.html'),'utf8'),await readFile(shipped,'utf8'));
-const report=JSON.parse(await readFile(file('example.json'),'utf8'));
+const syntheticReport=file('fixture.html');
+await compose('--init',file('blank.json'));
+assert.deepEqual(JSON.parse(await readFile(file('blank.json'),'utf8')).checks,[]);
+await assert.rejects(compose(file('blank.json'),file('invalid-blank.html')));
+const report=checks;
+await writeFile(file('example.json'),JSON.stringify(report));
+await compose(file('example.json'),syntheticReport);
 const guide=await readFile(join(root,'references','fidelity-report.md'),'utf8');
 const studio=JSON.parse(guide.split('```json')[1].split('```')[0]);
 await writeFile(file('studio.json'),JSON.stringify(studio));
 await compose(file('studio.json'),file('studio.html'));
 await assert.rejects(compose(file('studio.json'),file('studio.html')),/EEXIST/);
-assert.doesNotMatch(await readFile(file('studio.html'),'utf8'),/Sela|Kintamani|coffee-1|data:image\/jpeg;base64/);
+const embedded=(await readFile(file('studio.html'),'utf8')).split('id="evidence">')[1].split('</script>')[0];
+assert.deepEqual(JSON.parse(embedded),studio);
 const attempts=[
  [d=>d.schema=2,/schema/],
  [d=>d.checks[0].views[0].status='Verified',/Unverified/],
@@ -59,11 +63,11 @@ try{
  assert.ok(await q('#panels').isHidden()&&await q('#views').isHidden());
  await goto(file('literal.html'));await q('#views button').last().click();
  assert.equal(await q('#actual').textContent(),text);assert.equal(await q('#verdict').textContent(),'Mismatch');
- assert.ok((await p.title()).includes('Arc Studio'));
+ assert.ok((await p.title()).includes('Sample project'));
  for(const width of [1140,760,390,320]){
   await p.setViewportSize({width,height:900});
   await p.emulateMedia({colorScheme:width===760?'dark':'light',reducedMotion:'no-preference'});
-  await goto(shipped);
+  await goto(syntheticReport);
   assert.equal(await q('nav button').count(),report.checks.length);
   assert.equal(await q('#panels img').count(),2);
   if(width===1140||width===320)await p.screenshot({path:file(width+'.png'),fullPage:true});

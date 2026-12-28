@@ -18,8 +18,8 @@ Use this to translate accepted or delegated decisions into build and test instru
 
 Attach relevant [budget rows](../assets/performance-budget.md) to observable behaviors. Include protected motion, scale, safe degradation, recovery boundaries and a verification fixture when justified.
 
-## Worked slice
+## Preserve a selected interaction
 
-Sela · coffee-1 · Find a fruity coffee. Suppose the user chooses Flavor finder with Sand, Slide and Fast on Browse. They keep a separate detail view. Scope the motion lock to Browse. Recover Fast from coffee-1 (400 ms, cubic-bezier(.21,.74,.17,1) in this example). Change the bag and name while the buttons stay still. Rapidly choose Fruit → Spice → Fruit. Kintamani wins. Open its details, then go back to the same selection with focus on Explore. Repeat without animation. A checkout action remains outside this slice.
+Recover the chosen controls, timing and input behavior from the project revision. Specify what remains stable during rapid changes, which choice wins and where focus returns. Check both full and reduced motion. Preserve the boundaries of the accepted slice.
 
 When a build is authorized, use [implementation](implementation.md). For a review-only task, deliver the requested decisions or gaps and stop.

@@ -67,22 +67,25 @@ export function validate(data){
 }
 async function main(){
  const [input,output,...rest]=process.argv.slice(2);
- const extract=input==='--extract';
+ const extract=['--init','--extract'].includes(input);
  if(!input||!output||rest.length||(!extract&&extname(input).toLowerCase()!=='.json')||extname(output).toLowerCase()!==(extract?'.json':'.html'))
-  fail('Usage: node compose-report.mjs checks.json review.html | --extract example.json');
- const shell=await readFile(new URL('../assets/fidelity-report.html',import.meta.url),'utf8');
+  fail('Usage: node compose-report.mjs checks.json review.html | --init checks.json');
+ const shell=await readFile(new URL('../assets/templates/fidelity-report.html',import.meta.url),'utf8');
  const marker='<script type="application/json" id="evidence">';
  const start=shell.indexOf(marker),left=start+marker.length,right=shell.indexOf('</script>',left);
  if(start<0||right<left||shell.lastIndexOf(marker)!==start)fail('Missing or ambiguous report data block');
- if(!extract){
-  const file=await stat(input);
-  if(!file.isFile()||file.size>32*1024*1024)fail('Use a regular JSON file up to 32 MiB');
+ if(extract){
+  const seed={schema:1,project:'',revision:'',scope:'',provenance:'',checks:[]};
+  await writeFile(output,JSON.stringify(seed,null,2)+'\n',{flag:'wx'});
+  return;
  }
- const raw=extract?shell.slice(left,right):await readFile(input,'utf8');
+ const file=await stat(input);
+ if(!file.isFile()||file.size>32*1024*1024)fail('Use a regular JSON file up to 32 MiB');
+ const raw=await readFile(input,'utf8');
  const data=JSON.parse(raw.replace(/^\uFEFF/,''));
  validate(data);
  const safe=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
- const result=extract?JSON.stringify(data,null,2)+'\n':shell.slice(0,left)+safe+shell.slice(right);
+ const result=shell.slice(0,left)+safe+shell.slice(right);
  await writeFile(output,result,{flag:'wx'});
  console.log('Created',output,'with',data.checks.length,'checks');
 }

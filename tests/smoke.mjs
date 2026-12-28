@@ -15,12 +15,14 @@ try{pw=req('playwright')}catch{pw=req('@playwright/test')}
 const channel=process.env.WR_CHANNEL||undefined;
 const args=channel?['--channel',channel]:[];
 const root=fileURLToPath(new URL('../skills/web-reframe/',import.meta.url));
-const lab=pathToFileURL(join(root,'assets','direction-lab.html')).href;
+const fixture=fileURLToPath(new URL('./fixtures/controls.js',import.meta.url));
 const cli=join(root,'scripts','observe.mjs');
 const base=resolve(process.argv[2]||'test-results');
 await mkdir(base,{recursive:true});
 const output=await mkdtemp(join(base,'web-reframe-'));
 console.log('Evidence folder',output);
+await run(process.execPath,[join(root,'scripts','compose-lab.mjs'),fixture,join(output,'fixture.html')]);
+const lab=pathToFileURL(join(output,'fixture.html')).href;
 const info=JSON.parse((await run(process.execPath,[cli,'check'])).stdout);
 assert.equal(info.browser,'unverified');
 assert.equal(info.installs,0);
@@ -38,12 +40,12 @@ try{
   page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('external request')});
   await page.goto(lab);
   const button=name=>page.getByRole('button',{name,exact:true});
-  for(const [n,tab] of ['Origin story','Shop shelf','Flavor finder'].entries()){
+  for(const [n,tab] of ['Forward','Cycle','Direct'].entries()){
     await button(tab).click();
-    if(n===2)await button('Fruit').click();
-    else if(n===0)await button('Next coffee').click();
-    else {await button('Previous coffee').click();await button('Next coffee').click()}
-    assert.equal(await page.locator('.frame').last().locator('.name').textContent(),'Kintamani');
+    if(n===2)await button('Pick 2').click();
+    else if(n===0)await button('Next item').click();
+    else {await button('Previous item').click();await button('Next item').click()}
+    assert.equal(await page.locator('.frame').last().locator('.name').textContent(),'Item B');
     await page.locator('#stage').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
     await page.waitForFunction(()=>document.querySelectorAll('.frame').length===1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow '+width);
@@ -56,17 +58,17 @@ try{
     assert.ok(fits,'stage overflow '+width+' '+tab);
     if(width===1280||width===320)await page.screenshot({path:join(output,width+'-'+n+'.png'),fullPage:true});
   }
-  await page.locator('#palette').selectOption({label:'Sand'});
+  await page.locator('#palette').selectOption({label:'Alternate'});
   await page.locator('#motion').selectOption({label:'Slide'});
   await page.locator('#speed').selectOption({label:'Fast'});
   await page.locator('#more summary').click();
-  await page.locator('#next').selectOption({label:'Read a brew guide'});
+  await page.locator('#next').selectOption({label:'Inspect selection'});
   await page.locator('#notes').fill('Keep buttons stable <test>');
   await button('Save direction').click();
   await button('View brief').click();
   const snapshot=await page.locator('#summary').inputValue();
-  for(const field of ['Flavor finder','Sand','Slide','Fast','Read a brew guide','Keep buttons stable <test>'])assert.ok(snapshot.includes(field));
-  await button('Origin story').click();
+  for(const field of ['Direct','Alternate','Slide','Fast','Inspect selection','Keep buttons stable <test>'])assert.ok(snapshot.includes(field));
+  await button('Forward').click();
   assert.equal(await page.locator('#summary').inputValue(),snapshot);
   const downloadEvent=page.waitForEvent('download');
   await button('Download brief').click();
@@ -75,11 +77,11 @@ try{
   assert.ok(saved.startsWith(snapshot.replace('<test>','&lt;test&gt;')+'\n\n<!-- WR6:'));
   assert.doesNotMatch(snapshot,/\d+\s*ms|WR6:/);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await button('Flavor finder').click();
-  await button('Chocolate').click();
-  await button('Spice').click();
+  await button('Direct').click();
+  await button('Pick 1').click();
+  await button('Pick 3').click();
   assert.equal(await page.locator('#stage').evaluate(el=>el.getAnimations({subtree:true}).length),0);
-  assert.equal(await page.locator('.frame .name').textContent(),'Toraja');
+  assert.equal(await page.locator('.frame .name').textContent(),'Item C');
   await page.close();
   console.log('Preview, mix, draft, download and reduced motion passed at',width);
  }

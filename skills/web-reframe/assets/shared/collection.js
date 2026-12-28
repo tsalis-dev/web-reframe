@@ -4,7 +4,7 @@ const cache=new Map();
 function sample(i,tier=1){
  const k=mod(i,assets.length)+':'+tier;
  if(!cache.has(k))cache.set(k,art(i,tier));
- return cache.get(k).cloneNode()
+ return cache.get(k).cloneNode(true)
 }
 let count=data.count,film=false,phone=false,windowed=true,current=0,pos=0,goal=0,step=1,cols=1,total=1,raf=0,drag,seen=[],listener=()=>{},manual=()=>{},tileMap=new Map(),open=false;
 const image=box(''),close=button('Close',()=>view(false)),overlay=box('stack',image,close);

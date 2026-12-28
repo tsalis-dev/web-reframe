@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Web Reframe · Fidelity Report</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1b1b20);--fog:light-dark(#f6f6f9,#24242b);--ink:light-dark(#181922,#f6f6fa);--sub:light-dark(#60616f,#b9bac9);--line:light-dark(#e3e3eb,#3e3e48);--violet:light-dark(#5544c9,#beb5ff);--wash:light-dark(#edeaff,#363058);--good:light-dark(#09704e,#71e0b9);--watch:light-dark(#985000,#ffc779);--bad:light-dark(#b13439,#ff9399);--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(10px,2vw,32px);font:14px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--fog)}
+#report{max-width:1140px;margin:auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;overflow-wrap:anywhere;background:var(--paper);box-shadow:0 10px 45px #22233d08}
+h1,h2,p,figure{margin:0}
+h1{font-size:18px;font-weight:700;letter-spacing:-.6px}
+h2{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.8px}
+button,input,summary{cursor:pointer;color:inherit;font:inherit}
+button{background:transparent;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;font-weight:550;line-height:1.3}
+button:hover,summary:hover{color:var(--violet)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:17px;height:17px;flex:none;vertical-align:middle}
+header,footer,.row,.group,.switch,.badge,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.row,.metrics{justify-content:space-between}
+header{padding:16px 22px;border-bottom:1px solid var(--line)}
+#mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+
+.sub,footer,details,.metric,figcaption{font-size:12.5px;color:var(--sub)}
+.wrap{display:grid;grid-template-columns:222px minmax(0,1fr)}
+aside{background:var(--fog);border-right:1px solid var(--line);padding:22px 12px}
+aside h2{font-size:11px;font-weight:680;letter-spacing:1.4px;text-transform:uppercase;color:var(--sub);margin:0 10px 13px}
+nav{display:grid;gap:6px}
+nav button{min-width:0;text-align:left;display:grid;grid-template-columns:19px minmax(0,1fr);justify-items:start;gap:5px 9px;padding:12px 11px;border-radius:var(--radius);font-size:13px;font-weight:620}
+nav button:hover{background:var(--paper)}
+nav button[aria-pressed=true]{background:var(--wash);color:var(--violet)}
+nav .badge{grid-column:2;font-size:11.5px;line-height:1.3;font-weight:500}
+.badge{gap:5px;font-size:12.5px;font-weight:610;color:var(--sub)}
+.badge svg{width:14px;height:14px}
+[data-verdict="Verified"]{color:var(--good)}
+[data-verdict="Mismatch"]{color:var(--bad)}
+[data-verdict="Needs Review"]{color:var(--watch)}
+main{min-width:0;display:grid;gap:16px;align-content:start;padding:23px;grid-template-columns:minmax(0,1fr)}
+.switch{background:var(--fog);border-radius:10px;padding:3px;gap:2px;width:fit-content;max-width:100%;font-size:12px}
+.switch button{flex:auto;min-height:30px;padding:6px 11px;border-radius:8px;color:var(--sub)}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:660;box-shadow:0 1px 4px light-dark(#17162f21,#05050970)}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+figure{min-width:0;display:flex;flex-direction:column;gap:7px}
+figcaption{font-size:13px;color:var(--ink);font-weight:600}
+.shot{overflow:hidden;flex:1;background:var(--fog);border-radius:var(--radius);display:grid;place-items:center;position:relative}
+.shot img{display:block;max-width:100%;max-height:310px;width:100%;object-fit:contain}
+.shot button{position:absolute;right:8px;top:8px;width:34px;background:var(--paper);border-radius:9px;color:var(--ink);box-shadow:0 1px 6px #16162c1f}
+.shot button:hover{color:var(--violet)}
+#panels[data-zoom] figure:not(.zoomed){display:none}
+#panels[data-zoom] img{max-height:none;max-width:100%;width:100%;max-height:680px}
+#playback{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-size:12px;font-variant-numeric:tabular-nums}
+#play{background:var(--violet);color:var(--paper);border-radius:9px;min-width:90px;font-size:13px;padding:8px 12px}
+input{accent-color:var(--violet);width:100%;margin:0;min-width:0}
+#result{border-radius:var(--radius);background:var(--fog);padding:14px 16px;display:grid;gap:5px;font-size:13px}
+#result b{font-size:15px;letter-spacing:-.25px;font-weight:650}
+#next{color:var(--violet);font-weight:550}
+.metrics{gap:16px;justify-content:flex-start}
+.metric{display:grid;gap:2px;flex:1 1 100px}
+.metric b{font-size:19px;font-weight:610;letter-spacing:-.6px;color:var(--ink);font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{font-weight:600;line-height:2;color:var(--ink)}
+details p{margin-top:7px}
+details b{color:var(--ink);font-weight:620}
+footer{padding:13px 22px;border-top:1px solid var(--line)}
+#warning{color:var(--bad)}
+@media(max-width:860px){
+ .wrap{display:block}
+ aside{padding:10px 14px;border:0;border-bottom:1px solid var(--line)}
+ aside h2{display:none}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav button{padding:8px;gap:4px}
+ main{padding:16px}
+}
+@media(max-width:570px){
+ header,footer{padding:12px}
+ aside{padding:7px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ nav button{font-size:12px;grid-template-columns:15px minmax(0,1fr);padding:7px}
+ nav button>svg{width:14px}
+ nav .badge{font-size:11px}
+ main{padding:12px;gap:12px}
+ #play{min-width:76px;padding:8px}
+ #panels.sequenced{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #panels[data-zoom]{grid-template-columns:1fr}
+ #panels.sequenced .shot button{top:3px;right:0}
+ #panels.sequenced:not([data-zoom]) .shot{overflow:visible}
+ #panels.sequenced:not([data-zoom]) .shot button{top:-50px;background:none;box-shadow:none}
+ #panels.sequenced figcaption{padding-right:46px;min-height:40px;display:flex;align-items:center}
+ #panels.sequenced img{border-radius:9px}
+}
+@media(pointer:coarse){button,.switch button,.shot button,summary,input{min-height:44px}.shot button{width:44px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="report">
+<header>
+ <div class="group"><div id="mark"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#000"/><rect x="0.75" y="0.75" width="126.5" height="126.5" rx="29.25" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M20 49V20h30M78 108h30V79" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M31 43h14l8 28 11-24h4l10 24 12-37h15L84 90H73l-8-19-8 19H46Z" fill="#fff"/></svg></div><div><h1>Fidelity Report</h1><p class="sub" id="brand"></p></div></div>
+ <div class="group sub" id="scope"></div>
+</header>
+<div class="wrap">
+ <aside><h2>Checks</h2><nav aria-label="Report checks"></nav></aside>
+ <main>
+  <div class="row" aria-live="polite"><h2 id="heading"></h2><span id="verdict"></span></div>
+  <div class="row"><div id="views" class="switch" role="group" aria-label="Evidence view"></div><span id="type" class="sub"></span></div>
+  <div id="panels"></div>
+  <div id="playback" hidden>
+   <button id="play" type="button">Play</button>
+   <input type="range" min="0" max="1" value="0" step="1" aria-label="Replay time">
+   <output id="time"></output>
+  </div>
+  <p id="warning" role="alert" hidden></p>
+  <p class="sub" id="note"></p>
+  <div class="metrics"></div>
+  <div id="result" aria-live="polite"><b id="actual"></b><p id="expected"></p><p id="next"></p></div>
+  <details><summary>Evidence and limits</summary><div id="proof"></div></details>
+ </main>
+</div>
+<footer><span id="revision"></span><span id="provenance"></span></footer>
+</div>
+<script type="application/json" id="evidence">null</script>
+<script>
+'use strict';
+const q=s=>document.querySelector(s);
+const data=JSON.parse(q('#evidence').textContent);
+if (!data) {
+ q('#report').textContent='Fidelity Report · No checks loaded. Use compose-report.mjs with project evidence.';
+} else {
+const el=(tag,text,cls)=>{
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+};
+const paths={
+ visual:'M3 4h18v16H3zM3 16l5-5 4 4 4-4 5 5M14 8h.1',
+ motion:'M2 12h4l4-9 4 18 4-9h4',
+ interaction:'M4 3l16 7-7 2-3 7zM13 13l7 7',
+ functional:'M4 5h16v14H4zM8 12l3 3 5-6',
+ experience:'M4 5h16v12H9l-5 4zM8 9h8m-8 4h5',
+ responsive:'M14 16H3V5h17v3M9 16v3m-3 0h6M16 10h6v10h-6z',
+ performance:'M2 18a10 10 0 1 1 20 0M12 16l5-6',
+ Verified:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ Mismatch:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 8l8 8M16 8l-8 8',
+ 'Needs Review':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 7v6m0 4h.1',
+ Unverified:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12h8',
+ play:'M6 4l13 8-13 8z',pause:'M8 4v16M16 4v16',
+ expand:'M4 10V4h6m4 16h6v-6M4 4l7 7m9 9-7-7',
+ shrink:'M10 4v6H4m16 4h-6v6M4 4l6 6m10 10-6-6'
+};
+function icon(name){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.85,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+ path.setAttribute('d',paths[name]);svg.append(path);return svg;
+}
+function badge(verdict){
+ const span=el('span',undefined,'badge');
+ span.dataset.verdict=verdict;
+ span.append(icon(verdict),verdict);
+ return span;
+}
+const button=(label,handler)=>{
+ const node=el('button',label);node.type='button';node.onclick=handler;return node
+};
+q('#brand').textContent='Web Reframe  /  '+data.project;
+
+q('#scope').append(icon('functional'),data.scope);
+q('#provenance').textContent=data.provenance;
+q('#revision').textContent=data.revision+' · '+data.checks.length+(data.checks.length===1?' check':' checks');
+document.title=data.project+' · Fidelity Report';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const panels=q('#panels'),slider=q('input'),play=q('#play'),views=q('#views');
+let selected=0,duration=0,clock=0,raf=0,rendered=[];
+const choices=data.checks.map(()=>0);
+const current=()=>data.checks[selected].views[choices[selected]];
+const nav=data.checks.map((c,index)=>{
+ const b=button(undefined,()=>{if(selected!==index){selected=index;q('details').open=false;draw()}});
+ const verdicts=c.views.map(v=>v.status);
+ const priority=['Mismatch','Needs Review','Unverified','Verified'].find(s=>verdicts.includes(s));
+ const indicator=badge(priority);
+ if(new Set(verdicts).size>1)indicator.lastChild.textContent=verdicts.filter(s=>s===priority).length+' '+priority.toLowerCase();
+ b.append(icon(c.kind),el('span',c.title),indicator);q('nav').append(b);
+ return b;
+});
+function seek(ms){
+ clock=Math.max(0,Math.min(ms,duration));slider.value=clock;
+ q('#time').textContent=(clock/1000).toFixed(2)+' s';
+ slider.setAttribute('aria-valuetext',q('#time').textContent);
+ for(const {img,frames} of rendered){
+  let i=0;
+  while(i+1<frames.length&&frames[i+1].ms<=clock)i++;
+  if(img.dataset.frame!==String(i)){img.dataset.frame=i;img.src=frames[i].image}
+ }
+}
+function stop(){
+ cancelAnimationFrame(raf);raf=0;
+ play.replaceChildren(icon('play'),reduce.matches?'Step':clock>=duration?'Replay':'Play')
+}
+play.onclick=()=>{
+ if(raf){stop();return}
+ if(clock>=duration){seek(0);if(reduce.matches)return}
+ if(reduce.matches){
+  const times=rendered.flatMap(p=>p.frames.map(f=>f.ms)).filter(t=>t>clock);
+  seek(Math.min(...times));return
+ }
+ const begin=performance.now()-clock;
+ play.replaceChildren(icon('pause'),'Pause');
+ const update=now=>{
+  seek(now-begin);
+  if(clock>=duration)stop();else raf=requestAnimationFrame(update);
+ };
+ raf=requestAnimationFrame(update)
+};
+slider.oninput=()=>{seek(+slider.value);stop()};
+reduce.addEventListener('change',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function showPanel(p){
+ const fig=el('figure'),box=el('div',undefined,'shot'),img=el('img');
+ img.alt=p.alt;
+ img.onerror=()=>{if(!img.isConnected)return;stop();q('#warning').hidden=false;q('#warning').textContent='A capture could not be displayed. Check the original evidence.'};
+ const zoom=button(undefined,()=>{
+  const expanded=fig.classList.toggle('zoomed');panels.toggleAttribute('data-zoom',expanded);
+  zoom.setAttribute('aria-pressed',expanded);zoom.replaceChildren(icon(expanded?'shrink':'expand'));
+ });
+ zoom.setAttribute('aria-label','Enlarge '+p.label);
+ zoom.setAttribute('aria-pressed','false');zoom.append(icon('expand'));
+ fig.append(el('figcaption',p.label),box);box.append(img,zoom);panels.append(fig);
+ rendered.push({img,frames:p.frames});
+ duration=Math.max(duration,p.frames.at(-1).ms);
+}
+function draw(){
+ stop();const check=data.checks[selected],v=current();
+ q('#warning').hidden=true;
+ nav.forEach((node,i)=>node.setAttribute('aria-pressed',i===selected));
+
+ q('#heading').textContent=check.title;
+ q('#verdict').replaceChildren(badge(v.status));
+ views.replaceChildren();views.hidden=check.views.length<2;
+ check.views.forEach((entry,i)=>{
+  const b=button(entry.label,()=>{choices[selected]=i;draw();views.children[i].focus({preventScroll:true})});
+  b.setAttribute('aria-pressed',entry===v);views.append(b);
+ });
+ q('#type').textContent=(views.hidden?v.label+' · ':'')+v.evidence;
+ panels.replaceChildren();panels.removeAttribute('data-zoom');
+ rendered=[];duration=0;
+ for(const p of v.panels||[])showPanel(p);
+ panels.hidden=!rendered.length;
+ panels.classList.toggle('sequenced',duration>0&&rendered.length===2);
+ slider.max=duration;seek(0);stop();q('#playback').hidden=!duration;
+ q('#note').textContent=v.limit||'';q('#note').hidden=!v.limit;
+ q('.metrics').replaceChildren();q('.metrics').hidden=!v.metrics;
+ for(const [key,value] of v.metrics||[]){
+  const metric=el('div',key,'metric');metric.append(el('b',value));q('.metrics').append(metric)
+ }
+ q('#actual').textContent=v.actual;
+ q('#expected').textContent='Expected — '+v.expected;
+ q('#next').hidden=!v.next;q('#next').textContent=v.next||'';
+ q('#proof').replaceChildren();
+ for(const [name,value] of [['Try',v.action],['Conditions',v.conditions],['Source',v.source],['Revision',v.revision||data.revision]]){
+  const line=el('p');line.append(el('b',name+' — '),value);q('#proof').append(line)
+ }
+}
+draw();
+}
+</script>
+</body>
+</html>

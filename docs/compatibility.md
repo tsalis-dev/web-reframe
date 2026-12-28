@@ -1,8 +1,8 @@
 # Compatibility and evidence
 
-Web Reframe 1.0.0 follows the [Agent Skills format](https://agentskills.io/specification). The same folder contains all instructions, English defaults, examples and optional helpers. The installation targets come from the [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills) and [Antigravity](https://antigravity.google/docs/skills/) documentation.
+Web Reframe follows the [Agent Skills format](https://agentskills.io/specification). The same folder contains all instructions, English defaults, examples and optional helpers. The installation targets come from the [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills) and [Antigravity](https://antigravity.google/docs/skills/) documentation.
 
-| Environment | Verified locally for this release | Still open |
+| Environment | Previous host checks (1.0.0) | Still open |
 | --- | --- | --- |
 | Codex | The local Codex app server listed the installed skill as enabled at repository scope in an isolated trusted project. Independent agent exercises used the skill files directly. | Other app versions and remote sessions |
 | Claude Code | Project folder installation, integrity and local helpers | Native discovery, invocation and end-to-end behavior |
@@ -19,6 +19,10 @@ A folder test only checks the files. Directly reading an installed copy from a d
 
 These exercises complement the [automated tests](../tests/README.md). They do not measure adoption, native compatibility across every host or physical phone behavior. Use the [field exercise](../tests/field.md) to collect new human feedback. No independent human cohort was enrolled for this release.
 
+## 1.1.0 checks
+
+A fresh project copy was tested without access to bundled demonstrations. Its empty templates contain no example screenshots or visitor theme. The tests exercise custom controls, motion overrides, reduced motion, user-supplied media and missing inputs. The standalone reports still require project evidence. Prior host coverage above remains scoped to the release tested.
+
 ## Context size
 
-The entry point went from 1,031 whitespace-delimited words in 0.9.0 to 401 in 1.0.0. It routes to task-specific guides. For example, a text-only consultation can skip the browser, reporting and deployment guides. The example HTML files are intended for a browser. Actual token use depends on the model, host, project evidence and follow-up conversation.
+The entry point went from 1,031 whitespace-delimited words in 0.9.0 to 401 in 1.0.0. It routes to task-specific guides. For example, a text-only consultation can skip the browser, reporting and deployment guides. In 1.1.0 only reusable HTML shells ship with the skill. Browser tests build disposable outputs from isolated fixtures. Actual token use depends on the model, host, project evidence and follow-up conversation.

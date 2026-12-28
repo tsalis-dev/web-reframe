@@ -1,3 +1,4 @@
+import {fixture} from './fixtures/tools.mjs';
 import {strict as assert} from 'node:assert';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -20,8 +21,12 @@ const summary=file=>JSON.parse(tool('--summary',file));
 const put=async(name,data)=>{const f=file(name+'.json');await writeFile(f,JSON.stringify(data),{flag:'wx'});return f};
 const extract=async kind=>{
  const json=file(kind+'.json'),html=file(kind+'.html');
- tool('--extract',kind,json);tool(kind,json,html);
- assert.deepEqual(await readFile(html),await readFile(join(skill,'assets',kind+'.html')));
+ const blank=file(kind+'-starter.json');
+ tool('--init',kind,blank);
+ assert.equal(JSON.parse(await readFile(blank,'utf8')).project,'');
+ assert.throws(()=>tool(kind,blank,file('empty.html')));
+ await writeFile(json,JSON.stringify(fixture(kind)));
+ tool(kind,json,html);
  assert.throws(()=>tool(kind,json,html));
  return JSON.parse(await readFile(json,'utf8'))
 };
@@ -47,10 +52,10 @@ assert.equal(calc({policy:'Unknown',usage:[11]}).status,'Incomplete estimate');
 assert.equal(priceScenario(launch.costs.plans[0],1).status,'Capacity exceeded');
 const check={...launch.audit.checks[0],evidence:'Verified'};
 const audit={...launch.audit,complete:true,checks:[check]};
-assert.equal(preflight(audit,'coffee-1'),'Required checks passed');
-assert.equal(preflight({...audit,complete:false},'coffee-1'),'Partial audit');
+assert.equal(preflight(audit,'test-1'),'Required checks passed');
+assert.equal(preflight({...audit,complete:false},'test-1'),'Partial audit');
 for(const patch of [{freshness:'Stale'},{revision:'old'},{evidence:'Simulated'},{result:'Pending'}]){
- assert.equal(preflight({...audit,checks:[{...check,...patch}]},'coffee-1'),'Needs verification');
+ assert.equal(preflight({...audit,checks:[{...check,...patch}]},'test-1'),'Needs verification');
 }
 report.launch={audit};
 const combined=await put('combined',report);
@@ -89,7 +94,7 @@ try{
   await p.setViewportSize({width,height:940});
   await p.emulateMedia({reducedMotion:width<400?'reduce':'no-preference',colorScheme:width<400?'dark':'light'});
   await go('launch');await click('Publish files');await click('Visit');
-  await p.getByRole('button',{name:/Coffee finder/}).press('Enter');
+  await p.getByRole('button',{name:/Catalog view/}).press('Enter');
   assert.match(await text(),/Cart selections/);await fits();
   await click('Hosted catalog');await p.getByText('Migration',{exact:true}).click();await fits();
   await click('Compare');await fits();

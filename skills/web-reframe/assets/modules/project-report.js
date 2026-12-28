@@ -39,7 +39,7 @@ function showEvidence(container,fields){
 }
 function summary(){
  const state=readiness();
- const hero=data.media?box('stage',art(0,2),box('caption',el('strong','',data.project))):heading(data.project);
+ const hero=data.media?.[0].images?box('stage',art(0,2),box('caption',el('strong','',data.project))):heading(data.project);
  page.append(hero,box('card',txt('Performance assessment','muted'),el('h2',state.startsWith('Ready')?'good':'warn',t(state)),txt(data.summary),
  txt('Applies only to the stated performance scope. Launch approval is separate.','muted')));
  if(data.launch)page.append(link('Launch',data.launch.audit?preflight(data.launch.audit,data.revision,findings):'Planning',()=>show('Launch')));

@@ -4,7 +4,7 @@ description: "Turn website references into original designs and working sites. U
 license: MIT
 ---
 
-# Web Reframe · 1.0.0
+# Web Reframe · 1.1.0
 
 Start at the requested step. Read only the matching guidance and project evidence. Resolve links from this folder. Never load large HTML examples as instructions. Speak the user's language, explain effects in plain words and keep the website in its agreed language.
 
@@ -16,6 +16,8 @@ Start at the requested step. Read only the matching guidance and project evidenc
 ## Understand the experience
 
 Identify the visitor's task. Use [discovery](references/discovery.md) for vague requests or short replies. For browser work or setup, check [available tools and consent](references/observe.md) first. Get explicit approval before new installs or configuration. Continue with supported evidence when tools are missing.
+
+Build the visitor experience from the user’s references, actual content and audience. The review UI is a tool. Keep its branding, CSS, fixture data and controls out of produced sites unless explicitly requested. When a shell would distort the concept, build a purpose-specific local preview.
 
 For live references unless static, inspect [motion](references/motion.md) proactively. Try one wheel step, wait, reverse, switch hover targets and leave where relevant. Describe what moves, stays fixed and happens on interruption. Adapt the principle into [original directions](references/creative-direction.md) with a recommendation. To resolve a visual choice use a [focused preview](references/preview.md) or [Direction Lab](references/lab.md).
 

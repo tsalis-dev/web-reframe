@@ -1,30 +1,26 @@
-# Examples and workflow
+# Optional tools
 
-The offline demos use a fictional coffee shop to show how to compare options and check results. Your project starts with your own content, visitors and references. Download the repository or the skill archive and open the HTML files locally.
+Start with a question. A text answer is often enough. When you need to try an interaction or inspect evidence, the agent can assemble a private, self-contained HTML file. Each tool starts without a visual theme for the visitor experience, example products or recorded results.
 
-## From a reference to a choice
+## Compare one decision
 
-1. Open [Direction Lab](../skills/web-reframe/assets/direction-lab.html). Find a fruity coffee through **Origin story**, **Shop shelf** and **Flavor finder**. Try **Fruit**, **Explore**, then go back.
-2. In **Mix styles**, lock the layout and change the motion or pace. Replay at a phone width. Save a direction, change it, then restore it.
-3. Use **View brief** to copy or download the choice. To continue later use **Load brief** with the same project and revision. The tab alone will lose your selection when closed.
+> I like how the reference keeps the navigation still while the content changes. Let me try two ways to do that with my content. Keep the page itself local.
 
-The [direction guide](../skills/web-reframe/references/creative-direction.md) and [Lab composer](../skills/web-reframe/references/lab.md) help an agent adapt the comparison to another project. The examples never sync to your website. Use the [blueprint](../skills/web-reframe/references/blueprint.md) and [implementation guide](../skills/web-reframe/references/implementation.md) to carry the decisions into a build. Ask for a direct build if you already know what you want.
+The agent identifies the action, writes a project-specific adapter and opens the result if browser access is available. You can switch directions, lock a choice, change only the controls relevant to that project and export a brief. Keep the generated preview with its matching adapter and revision to resume later.
 
-## Test the experience
+[Design guidance](../skills/web-reframe/references/creative-direction.md) · [Direction Lab contract](../skills/web-reframe/references/lab.md) · [Project memory](../skills/web-reframe/references/memory.md)
 
-Open [Fidelity Report](../skills/web-reframe/assets/fidelity-report.html). Play **Coffee switch**, compare widths and inspect **Cart boundary → Live checkout**. These are recorded observations of one configuration. A cart demo cannot verify a live purchase.
+## Pick the evidence you need
 
-| Offline file | Try this |
+| Question | Tool |
 | --- | --- |
-| [Adaptive Quality](../skills/web-reframe/assets/quality.html) | Compare loading on a slower connection. |
-| [Scalability Lab](../skills/web-reframe/assets/scalability.html) | Increase the count and switch between the gallery and filmstrip. |
-| [Real-World Simulation](../skills/web-reframe/assets/real-world.html) | Change connection or strategy during playback. |
-| [Recovery Lab](../skills/web-reframe/assets/recovery.html) | Compare handling of a lost response. |
-| [Launch Report](../skills/web-reframe/assets/launch.html) | Switch to Expected demand and compare a cap with a metered rate. |
-| [Project Report](../skills/web-reframe/assets/project-report.html) | Review evidence and explore next steps across modules. |
+| Does the implementation match what we agreed? | [Fidelity Report](../skills/web-reframe/references/fidelity-report.md) |
+| How does the experience respond to a slow connection, larger collection or interrupted operation? | [Quality, scale, real-world and recovery tools](../skills/web-reframe/references/toolkit.md) |
+| Which findings need attention? | [Project Report](../skills/web-reframe/references/project-report.md) |
+| What would change if usage increased? | [Launch checks and cost scenarios](../skills/web-reframe/references/launch-report.md) |
 
-The scale test measures local rendering. Network, failure and pricing scenarios are illustrative. The [toolkit](../skills/web-reframe/references/toolkit.md), [report composer](../skills/web-reframe/references/project-report.md) and [launch module](../skills/web-reframe/references/launch-report.md) support custom inputs. Keep private reports outside your public site.
+The templates in [assets/templates](../skills/web-reframe/assets/templates/) are source files. Open the **generated** HTML to review a project. Missing media appear as labeled placeholders. Missing tests stay open. Keep real data and private reports outside the public site.
 
-## Continue without repeating discovery
+## For maintainers
 
-Try “Continue the gallery. Keep my layout. Only change what happens when I close a photo.” The agent can check [project memory](../skills/web-reframe/references/memory.md) and validate the implementation against the saved decision. Ask to remember a [personal preference](../skills/web-reframe/references/learning.md) only if you want it across projects. Availability depends on the host.
+Use the [test instructions](../tests/README.md) to build isolated fixtures in disposable test directories. Fixtures stay outside the installed skill. Existing standalone files from earlier versions can be opened independently. The composers still accept completed adapter scripts and schema 1 or 2 inputs. Use `--init` for a blank starter. The legacy `--extract` option now returns that same starter.

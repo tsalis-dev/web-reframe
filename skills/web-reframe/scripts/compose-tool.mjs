@@ -99,26 +99,30 @@ async function run(){
   validate(d,d.tool);
   console.log(JSON.stringify(validateLaunch(d.launch,d.revision,d.findings),null,2));return;
  }
- const extract=a==='--extract',tool=extract?b:a;
- if(!tools.includes(tool)||!b||!out||more.length||legacy&&(extract||tool!=='project-report'))throw Error('Usage: node compose-tool.mjs TOOL input.json output.html [fidelity.json] | --extract TOOL example.json');
+ const extract=['--init','--extract'].includes(a),tool=extract?b:a;
+ if(!tools.includes(tool)||!b||!out||more.length||legacy&&(extract||tool!=='project-report'))throw Error('Usage: node compose-tool.mjs TOOL input.json output.html [fidelity.json] | --init TOOL project.json');
  requireValue(extname(out).toLowerCase()===(extract?'.json':'.html'),'output extension');
- let data;
  if(extract){
-  const m=(await asset(tool+'.html')).match(/<script type="application\/json" id="config">([^<]+)<\/script>/);
-  requireValue(m,'example data');data=JSON.parse(m[1])
- }else data=await json(b);
+  const seed={schema:2,tool,project:'',title:'',scope:'',notice:'',lang:'en'};
+  if(tool==='launch')Object.assign(seed,{revision:'',launch:{}});
+  else if(tool==='project-report')Object.assign(seed,{revision:'',summary:'',findings:[],actions:[]});
+  else {
+   seed.media=[];
+   if(tool!=='quality')Object.assign(seed,{layouts:[],count:null},tool==='recovery'?{collection:''}:{sizes:[]});
+  }
+  await writeFile(out,JSON.stringify(seed,null,2)+'\n',{flag:'wx'});
+  return;
+ }
+ const data=await json(b);
  if(legacy){requireValue(!('fidelity' in data),'duplicate Fidelity inputs');data.fidelity=await json(legacy)}
  validate(data,tool);
  const raw=JSON.stringify(data);
  requireValue(Buffer.byteLength(raw)<32*1024*1024,'combined data size');
- let text=JSON.stringify(data,null,2)+'\n';
- if(!extract){
-  const core=await asset('shared/controls.js')+(data.launch?'\n'+(await asset('shared/launch.mjs')).replace(/^export /gm,'')+'\n'+await asset('shared/launch-view.js'):'')+(['scalability','real-world'].includes(tool)?'\n'+await asset('shared/collection.js'):'');
-  const js=await asset('modules/'+tool+'.js'),style=await asset('shared/interface.css');
-  const safe=raw.replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
-  text=(await asset('shared/frame.html')).replace('/*@style*/',()=>style).replace('/*@core*/',()=>core)
+ const core=await asset('shared/controls.js')+(data.launch?'\n'+(await asset('shared/launch.mjs')).replace(/^export /gm,'')+'\n'+await asset('shared/launch-view.js'):'')+(['scalability','real-world'].includes(tool)?'\n'+await asset('shared/collection.js'):'');
+ const js=await asset('modules/'+tool+'.js'),style=await asset('shared/interface.css');
+ const safe=raw.replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const text=(await asset('templates/frame.html')).replace('/*@style*/',()=>style).replace('/*@core*/',()=>core)
    .replace('/*@module*/',()=>js).replace('@config',()=>safe);
- }
  await writeFile(out,text,{flag:'wx'});console.log('Created',tool,out)
 }
 run().catch(e=>{console.error(e instanceof SyntaxError?'Invalid JSON':e.message);process.exitCode=1});

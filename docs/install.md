@@ -32,9 +32,9 @@ On macOS or Linux use a path such as `"/home/alex/sites/my-site"`. The first com
 
 - **No command** — confirm the workspace, path, capitalization and host settings. Remote sessions need the skill in their own workspace. Avoid duplicate copies of the same name. When direct file reading is supported, ask the agent to follow the installed SKILL.md explicitly.
 - **No browser** — provide a description, screenshots or a short clip. A still cannot show timing. An agent with native browser access may have everything it needs. [Observation options](../skills/web-reframe/references/observe.md) explain optional Playwright support.
-- **No Node** — copy manually. Use the ready-made HTML examples or request a text explanation. The optional composers require Node. The Python release script is for maintainers.
+- **No Node** — copy manually. Ask for a text explanation or an agent-built preview using the available tools. The optional composers require Node. The Python release script is for maintainers.
 - **Private notes** — keep working files and generated evidence outside the published website. Add private paths to your project's ignore rules where appropriate. This installer never edits your project settings.
 
 ## Upgrade or remove
 
-Back up your customizations outside the skills directory. Review the [changes](../CHANGELOG.md), move the old skill folder aside, install the new version and reapply only intentional changes. Keep existing private records and matching Lab drafts. To uninstall, remove only the installed skill folder after checking it contains no work you want to keep. Codex and Antigravity may share that folder. Restart the session.
+Back up your customizations outside the skills directory. Review the [changes](../CHANGELOG.md), move the old skill folder aside, install the new version and reapply only intentional changes. Keep existing private records and matching Lab drafts. In particular, an overlay update from 1.0 leaves old demo HTML behind. Use a fresh folder for 1.1 and later. To uninstall, remove only the installed skill folder after checking it contains no work you want to keep. Codex and Antigravity may share that folder. Restart the session.

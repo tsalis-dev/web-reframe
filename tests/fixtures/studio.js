@@ -1,4 +1,4 @@
-// A second domain with no shop assets, palettes, typography controls or cart.
+// A separate domain with a different control set.
 const project=(()=>{
  const classes=['Morning stretch','Evening flow'];
  const shared={motion:{label:'Motion',choices:['Dissolve','Slide','None']},speed:{label:'Tempo',choices:['Slow','Normal','Fast']}};
