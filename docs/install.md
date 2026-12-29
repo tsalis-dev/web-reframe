@@ -28,6 +28,24 @@ node scripts/install.mjs codex "D:/Sites/My Site" --check
 
 On macOS or Linux use a path such as `"/home/alex/sites/my-site"`. The first command previews the destination, the second writes a new project copy, and the third checks file contents against this release. A successful check verifies files only. This tool never fetches packages, starts a model, grants permissions or changes global settings. It refuses links in the destination skill path, extra files and different versions. For an interrupted copy inspect the partial directory before retrying.
 
+## Personal installation
+
+Use a personal copy across projects. Pick one host and one scope. Substitute `codex` or `claude` as needed. The default project command still requires an existing project path.
+
+```sh
+node scripts/install.mjs antigravity --global --dry-run
+node scripts/install.mjs antigravity --global
+node scripts/install.mjs antigravity --global --check
+```
+
+| Host | Personal destination under the default home |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/web-reframe/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/web-reframe/` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/web-reframe/` |
+
+The installer uses the operating system home. For custom profiles, copy manually into the configured skills directory. Antigravity may also discover the shared Codex personal folder. Check for duplicates. A personal installation writes skill files without editing host settings. Reopen the host and confirm the path in a fresh session. Try “Use Web Reframe to compare these interactions” when supported. File verification alone cannot confirm activation.
+
 ## If something is missing
 
 - **No command** — confirm the workspace, path, capitalization and host settings. Remote sessions need the skill in their own workspace. Avoid duplicate copies of the same name. When direct file reading is supported, ask the agent to follow the installed SKILL.md explicitly.

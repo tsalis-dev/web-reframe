@@ -1,10 +1,11 @@
-// Project-local, offline installer. Use only with a trusted release and project.
+// Offline project or personal installer. Use only with a trusted release and project.
 import {readFile,lstat,realpath,mkdir,writeFile,readdir} from 'node:fs/promises';
+import {homedir} from 'node:os';
 import {resolve,join,relative,isAbsolute,sep,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
-const usage='node scripts/install.mjs <codex|claude|antigravity> <existing-project> [--dry-run|--check]';
+const usage='node scripts/install.mjs <codex|claude|antigravity> (<existing-project>|--global) [--dry-run|--check]';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const root=fileURLToPath(new URL('../skills/web-reframe/',import.meta.url));
 const known=JSON.parse(await readFile(new URL('skill.json',import.meta.url),'utf8'));
@@ -33,15 +34,17 @@ async function verify(path){
 }
 async function install(){
  const [host,path,mode,...extra]=process.argv.slice(2);
- if(!['codex','claude','antigravity'].includes(host)||!path||path.startsWith('--')||![undefined,'--dry-run','--check'].includes(mode)||extra.length)throw Error(usage);
- const dir=resolve(path);
+ if(!['codex','claude','antigravity'].includes(host)||!path||(path.startsWith('--')&&path!=='--global')||![undefined,'--dry-run','--check'].includes(mode)||extra.length)throw Error(usage);
+ const personal=path==='--global';
+ const dir=personal?homedir():resolve(path);
  if(await type(dir)!=='dir')throw Error('Choose an existing project folder');
  const project=await realpath(dir);
  const inside=relative(root,project);
  if(!inside||(!isAbsolute(inside)&&inside!=='..'&&!inside.startsWith('..'+sep)))throw Error('Choose your website project outside the skill');
- const parents=[join(project,host==='claude'?'.claude':'.agents')];
- parents.push(join(parents[0],'skills'));
- const target=join(parents[1],'web-reframe');
+ const parts=personal && host==='antigravity'?['.gemini','config']: [host==='claude'?'.claude':'.agents'];
+ const parents=[];
+ for(const part of [...parts,'skills'])parents.push(join(parents.at(-1)??project,part));
+ const target=join(parents.at(-1),'web-reframe');
  for(const parent of parents)if(!['absent','dir'].includes(await type(parent)))throw Error('Expected directory '+parent);
  const state=await type(target);
  const label='Web Reframe '+known.version+' · '+target;

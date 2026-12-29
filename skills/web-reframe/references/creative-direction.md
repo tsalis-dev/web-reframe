@@ -1,6 +1,6 @@
 # Creative Direction
 
-Use this when translating references into an original design or deciding what to explore next. Read only the relevant project notes. Follow [Adaptive Discovery](discovery.md) for ambiguous requests.
+Use this when translating references into an original design or deciding what to explore next. Read only the relevant project notes. Follow Adaptive Discovery for ambiguous requests.
 
 ## Creative independence
 
@@ -11,7 +11,7 @@ Derive each option from a distinct visitor action or information priority. Choos
 ## Find the decision
 
 1. Name one visitor, one task and one observable result. “Find a class after work, inspect it, then return without losing the time filter.” Reuse established answers. If the task is uncertain, propose a reversible assumption or ask one question that changes the design.
-2. Identify the moment worth keeping. Separate direct observation, user report, inference and proposal. For each reference record only its useful contribution. For motion, [test the input](motion.md), pause, interrupt, reverse and return. Describe what stays fixed. Never derive timing or touch behavior from a still.
+2. Identify the moment worth keeping. Separate direct observation, user report, inference and proposal. For each reference record only its useful contribution. For motion, test the input, pause, interrupt, reverse and return. Describe what stays fixed. Never derive timing or touch behavior from a still.
 3. Connect the moment to the task. “The preview changes under a stationary list, so people keep their place.” Distinguish liking an effect from liking its placement. If two references compete for attention, choose where each helps or leave one out.
 4. Fix the constraints first. Honor confirmed decisions, local locks, exclusions, content rights, device needs, accessibility, performance and scope. Explore only what remains open. A delegated type choice stays delegated when comparing navigation.
 
@@ -32,4 +32,4 @@ Use comparable content and fidelity. Check that the paths still differ with iden
 - Name the visitor benefit, the original project-specific decision, one action to try and one real cost. Recommend one in ordinary language using the user's goal. Avoid invented scores or jargon.
 - Remove branding mentally. If composition, sequence and distinctive motion still reproduce the source, redesign the path. Use original content, permitted project assets or safe stand-ins. Do not copy a live site's code, copywriting or artwork.
 - Check the hardest interaction on small screens, with keyboard and reduced motion. Offer an equivalent path when hover is unavailable. Identify proposals and untested assumptions honestly.
-- For ideas only, stop with the requested output. For visual decisions, follow [preview selection](preview.md). Accept a mix, a rejection or delegation. If all options miss, preserve explicit constraints and test the smallest new contrast that addresses the reason. Avoid restarting discovery.
+- For ideas only, stop with the requested output. For visual decisions, follow preview selection. Accept a mix, a rejection or delegation. If all options miss, preserve explicit constraints and test the smallest new contrast that addresses the reason. Avoid restarting discovery.

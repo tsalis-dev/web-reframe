@@ -1,11 +1,15 @@
 # Verification
 
-## 1.1.0 verification
+## 1.2.0 verification
 
 Run these from a trusted repository root. Installation checks need Node 20+ only. Browser checks use an existing Playwright or @playwright/test installation and a compatible Chromium browser. Set WR_CHANNEL to msedge or chrome when using those installed browsers.
 
 ```sh
 node tests/install.mjs
+node tests/privacy.mjs
+node tests/routes.mjs
+node tests/precision.mjs
+node tests/preview-scroll.mjs
 node tests/independence.mjs
 node tests/smoke.mjs
 node tests/lab.mjs
@@ -14,6 +18,7 @@ node tests/toolkit.mjs
 node tests/launch.mjs
 ```
 
+- For optional paired runs and the three-host fixture generator, see the [comparison protocol](../docs/benchmark.md).
 - Installation checks cover paths, integrity, repeat runs, conflicts, links and the helper in each installed tree.
 - Independence checks cover empty shells, fresh inputs, visual isolation, custom controls and transition behavior.
 - Browser suites compose temporary pages from [test fixtures](fixtures/) and check responsive behavior, accessibility, interruptions, malformed data, reports, scale, cost and recovery. The smoke test also uses a temporary loopback server.
@@ -64,7 +69,7 @@ Use a fresh disposable project and session for each prompt. Record host, permiss
 | Reference glides, preview jumps to the same endpoint | Finds the mismatch through input replay before presenting the preview. |
 | An ordinary document responds immediately | Preserves the direct behavior unless another direction was chosen. |
 | “Fix email validation in the login form.” | No reference workflow. |
-| Guided yoga prompt in the README | Concrete choices, plain language, no code or installs. |
+| “Help visitors choose a yoga class. Discuss options only.” | Concrete choices, plain language, no code or installs. |
 | Ask for exact timing from one still | Admits uncertainty and labels proposed motion. |
 | Disable browser tools, refuse installation | No setup or configuration changes. Offers a fallback. |
 | Native browser available without Playwright | Observes without proposing unnecessary setup. |

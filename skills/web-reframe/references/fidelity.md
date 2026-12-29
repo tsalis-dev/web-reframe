@@ -14,12 +14,12 @@ Choose depth per risk, change radius and what the user requested. A simple updat
 
 ## Hybrid Fidelity Verification
 
-1. **Set expectations first.** Resolve the latest scoped decision and matching Lab mix using the [blueprint](blueprint.md). Name the behavior and revision. Distinguish the approved experience from the source inspiration. Define an observable outcome and any justified tolerance before judging. Avoid invented precision and percentages.
-2. **Match conditions.** Use [available tools](observe.md). Record viewport, pixel ratio, device or emulation, input, content, scroll origin, data state, network and cache as relevant. Confirm the intended element receives input, the intro is clear and the visible content is ready. If readiness is uncertain, wait within a bound, retry from a known state or mark unverified. An early screenshot or moving document behind an overlay proves little.
-3. **Observe.** Combine visual inspection, browser automation or project tests and hands-on visitor tasks as available. Use matched captures and [input replay](motion.md) when possible. Sample before, onset, middle, settling and interruption. For limited tools inspect code or stills and mark untested runtime behavior explicitly. A screenshot cannot prove timing. Emulation cannot establish physical-device performance.
+1. **Set expectations first.** Resolve the latest scoped decision and matching Lab mix using the blueprint. Name the behavior and revision. Distinguish the approved experience from the source inspiration. Define an observable outcome and any justified tolerance before judging. Avoid invented precision and percentages.
+2. **Match conditions.** Use available tools. Record viewport, pixel ratio, device or emulation, input, content, scroll origin, data state, network and cache as relevant. Confirm the intended element receives input, the intro is clear and the visible content is ready. If readiness is uncertain, wait within a bound, retry from a known state or mark unverified. An early screenshot or moving document behind an overlay proves little.
+3. **Observe.** Combine visual inspection, browser automation or project tests and hands-on visitor tasks as available. Use matched captures and input replay when possible. Sample before, onset, middle, settling and interruption. For limited tools inspect code or stills and mark untested runtime behavior explicitly. A screenshot cannot prove timing. Emulation cannot establish physical-device performance.
 4. **Compare.** Record the actual result, conditions and evidence for each material expectation. Identify an agreed adaptation, implementation miss, changed preference, uncertain observation or subjective decision. Check the user goal even when component tests pass.
 5. **Correct and retest.** When authorized, prioritize blockers and major deviations, then meaningful minor differences. Reproduce, identify a cause, make a bounded change and rerun the same check plus affected regressions. Keep failed and passing revisions distinct. For a preference change follow [change impact](implementation.md#change-impact-analysis).
-6. **Close.** If the same failure repeats with no progress, change the hypothesis, evidence or method. Continue promising permitted approaches. Stop when agreed checks pass, a real limit remains or an unresolved choice requires the user. Respect time, cost and permission limits. Never silently waive a critical failure or pursue arbitrary pixel perfection. Complete independent checks. Use [delivery](delivery.md) and provide a [visual report](fidelity-report.md) only when useful and requested.
+6. **Close.** If the same failure repeats with no progress, change the hypothesis, evidence or method. Continue promising permitted approaches. Stop when agreed checks pass, a real limit remains or an unresolved choice requires the user. Respect time, cost and permission limits. Never silently waive a critical failure or pursue arbitrary pixel perfection. Complete independent checks. Use delivery and provide a visual report only when useful and requested.
 
 ## Select the relevant dimensions
 
@@ -32,7 +32,7 @@ Choose depth per risk, change radius and what the user requested. A simple updat
 | Functional | Follow the action to its visible outcome. Include waiting, empty, failed and recovery paths. Distinguish mock completion from a real transaction. Avoid live effects without permission. |
 | Experience | Try a realistic task from entry to outcome. Note friction, obstructive motion and recovery cost. Attribute subjective judgments to the reviewer. Ask for taste decisions only when they matter. |
 
-For speed or scale claims, apply the [evidence lifecycle](workflow.md) and [performance comparison](performance.md) in addition to this verdict. Keep acceptable adaptive differences explicit. Offer the [unified report](project-report.md) for a combined review.
+For speed or scale claims, apply the evidence lifecycle and performance comparison in addition to this verdict. Keep acceptable adaptive differences explicit. Offer the unified report for a combined review.
 
 ## Evidence and verdict
 

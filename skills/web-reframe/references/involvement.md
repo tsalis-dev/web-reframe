@@ -17,13 +17,13 @@ A technical delegation does not decide an open brand direction. “You choose th
 
 ## Review checkpoints
 
-- During exploration, show what is best judged by trying it. Use [discovery](discovery.md) only for consequential gaps.
+- During exploration, show what is best judged by trying it. Use discovery only for consequential gaps.
 - At the collaborative brief, seek one decision on the combination and scope if still needed. A prior go-ahead for that same work stands.
 - During implementation, invite a critical-experience review only when requested or when the actual interaction reveals a material unresolved difference. Correct clear deviations yourself when authorized. Skip a routine stop for an agreed and working path.
 - At handoff, give the shortest useful path to try, limits and any actual decision needed. User review concerns taste or unresolved trade-offs. Keep test evidence separate. Check launch authorization before publication.
 
 ## Adaptive progress
 
-For small changes return the result. For long work share brief meaningful milestones, important discoveries or blockers. Match requests for fewer messages or deeper explanations. Keep implementation checkpoints in [project memory](memory.md), independent of user review. Do not ask “shall I continue?” between authorized stages. Never hide a material regression, missing permission or incomplete verification for brevity.
+For small changes return the result. For long work share brief meaningful milestones, important discoveries or blockers. Match requests for fewer messages or deeper explanations. Keep implementation checkpoints in project memory, independent of user review. Do not ask “shall I continue?” between authorized stages. Never hide a material regression, missing permission or incomplete verification for brevity.
 
 If a new preference arrives, use [change impact](implementation.md#change-impact-analysis). Reopen only affected decisions.

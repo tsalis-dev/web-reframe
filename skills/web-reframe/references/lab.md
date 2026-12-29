@@ -1,11 +1,11 @@
 # Interactive Direction Lab · Hybrid Template
 
-Use the [neutral shell](../assets/templates/direction-lab.html) only when a comparison is useful. The shell provides selection, locks, undo, replay, device widths and brief exchange. Your adapter owns the visitor experience. Decide the content, behavior and controls first. Skip the shell entirely if it constrains the critical interaction.
+Use the neutral shell (`assets/templates/direction-lab.html`) only when a comparison is useful. The shell provides selection, locks, undo, replay, device widths and brief exchange. Your adapter owns the visitor experience. Decide the content, behavior and controls first. Skip the shell entirely if it constrains the critical interaction.
 
 ## Compose a local preview
 
-1. Choose the smallest useful slice from [preview selection](preview.md). Work outside the application and installed skill. Use a new project ID and a revision that identifies both the experience and the motion mapping. Preserve older revisions needed for review.
-2. With an existing Node runtime, write a trusted local project script and insert it with the [composer](../scripts/compose-lab.mjs). The first command below is optional. It creates a blank adapter. Fill the identity, fields, directions and renderer before the second command. Use actual paths for the skill and private review directory.
+1. Choose the smallest useful slice from preview selection. Work outside the application and installed skill. Use a new project ID and a revision that identifies both the experience and the motion mapping. Preserve older revisions needed for review.
+2. With an existing Node runtime, write a trusted local project script and insert it with the composer (`scripts/compose-lab.mjs`). The first command below is optional. It creates a blank adapter. Fill the identity, fields, directions and renderer before the second command. Use actual paths for the skill and private review directory.
 
 ```sh
 node "<skill>/scripts/compose-lab.mjs" --init "<review>/project.js"
@@ -16,6 +16,8 @@ The composer reads text and creates a new file. Opening the result runs the embe
 
 3. Personalize the visitor experience. Translate the copied shell, accessible names, notices and brief into the reviewer's language if needed. Keep internal keys stable and map visible labels separately. The product may use a different language. Replace any inapplicable control, icon, demo and test. If the critical interaction needs scroll physics, spatial navigation or other custom input, implement and verify that in the isolated copy. Do not substitute a generic entrance transition.
 4. Open the local result and complete the task. Present one action, the most useful trade-off and a recommendation. Allow chat feedback, a combination or rejection. Never require the user to edit the script or fill in every field.
+
+Use a stable nonempty string in scene(view).scrollKey for an opt-in keyboard-accessible scroll frame. A redraw with the same key carries over both offsets when content fits. Change the key to reset. Supply dimensions before images load. Omit the key for clipped scenes. If a gesture must survive redraws, use a persistent component in a local sandbox.
 
 ## Project script contract
 
@@ -42,4 +44,4 @@ For the bundled engine, use motion values Dissolve, Focus, Slide, Turn or None a
 - Try each direction on the same content. Test interruption, reverse, narrow layouts, keyboard, touch, return focus, no motion and system reduced motion. Verify that a tempo change replays the selected effect. Check local and explicit global locks, incompatible mixes, Undo and rejection.
 - **Save direction** captures the current mix in the tab. **Restore** returns to it. **View brief** exposes readable choices. **Copy brief** copies human text for chat. **Download brief** additionally embeds a versioned selection in a Markdown comment for **Load brief** in a fresh tab. Keep the matching Lab. Text alone cannot restore the interactive state automatically.
 - Check a round trip and a stale revision. The loader validates the embedded selection, not edits to the surrounding prose. It loads a working copy for review. A file cannot grant permissions. If prose and data disagree, compare with the latest explicit instruction before using any disputed part. Defaults in other sections do not imply approval.
-- Session recovery with an agent uses the [active project record](memory.md) after explicit feedback. Never write each experiment, export private content or claim an offline file synchronized with chat.
+- Session recovery with an agent uses the active project record after explicit feedback. Never write each experiment, export private content or claim an offline file synchronized with chat.

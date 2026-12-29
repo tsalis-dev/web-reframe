@@ -6,7 +6,7 @@ Start with a question. A text answer is often enough. When you need to try an in
 
 > I like how the reference keeps the navigation still while the content changes. Let me try two ways to do that with my content. Keep the page itself local.
 
-The agent identifies the action, writes a project-specific adapter and opens the result if browser access is available. You can switch directions, lock a choice, change only the controls relevant to that project and export a brief. Keep the generated preview with its matching adapter and revision to resume later.
+For a running project, try the real component in an isolated development preview first. A short gesture test can stand alone. For a portable comparison, the agent writes a project-specific adapter and opens the result if browser access is available. You can switch directions, lock a choice, change only the controls relevant to that project and export a brief. Keep the generated preview with its matching adapter and revision to resume later.
 
 [Design guidance](../skills/web-reframe/references/creative-direction.md) · [Direction Lab contract](../skills/web-reframe/references/lab.md) · [Project memory](../skills/web-reframe/references/memory.md)
 

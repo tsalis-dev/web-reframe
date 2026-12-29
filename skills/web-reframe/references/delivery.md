@@ -1,10 +1,10 @@
 # Delivery by milestone
 
-Check the requested milestone against the current scope, actual implementation and [verification evidence](fidelity.md). Avoid a mandatory checklist for unrelated work.
+Check the requested milestone against the current scope, actual implementation and verification evidence. Avoid a mandatory checklist for unrelated work.
 
 ## Before a build
 
-For collaborative work, resolve the visitor path, chosen combination, representative small-screen behavior, key assets, recovery, exclusions and meaningful acceptance checks. Ask once about building the agreed scope only if authorization is missing. Honor delegation and prior approval. Mark assumptions and keep launch-only inputs separate. Use the [active record](memory.md) and [adaptive implementation](implementation.md) where needed.
+For collaborative work, resolve the visitor path, chosen combination, representative small-screen behavior, key assets, recovery, exclusions and meaningful acceptance checks. Ask once about building the agreed scope only if authorization is missing. Honor delegation and prior approval. Mark assumptions and keep launch-only inputs separate. Use the active record and adaptive implementation where needed.
 
 ## Definition of done
 
@@ -21,10 +21,10 @@ Apply the most accurate label per deliverable. These are independent claims. An 
 
 For a blocked or incomplete milestone, name what works, what failed or remains unverified and the smallest next step. Do not label partial work complete. A contact button opening a local draft proves only that action.
 
-For production, use the [release audit](readiness.md) and [operation record](release.md). Separate a confirmed deployment from the health of its visitor journeys.
+For production, use the release audit and operation record. Separate a confirmed deployment from the health of its visitor journeys.
 
 ## Handoff
 
-For a requested performance review or substantial milestone, use the [Project Report](project-report.md) when useful. Report unresolved regressions and missing conditions. A performance assessment never authorizes publication.
+For a requested performance review or substantial milestone, use the Project Report when useful. Report unresolved regressions and missing conditions. A performance assessment never authorizes publication.
 
-Provide a usable link or run instruction, the actual outcome, relevant assumptions, verified scope, failures, remaining decisions and limitations. Keep routine details in the active record. Generate a [Fidelity Report](fidelity-report.md) on request. Do not expose private evidence in a public build. Publish only within separate authorization. On resume, validate the checkpoint against current files before relying on previous results.
+Provide a usable link or run instruction, the actual outcome, relevant assumptions, verified scope, failures, remaining decisions and limitations. Keep routine details in the active record. Generate a Fidelity Report on request. Do not expose private evidence in a public build. Publish only within separate authorization. On resume, validate the checkpoint against current files before relying on previous results.

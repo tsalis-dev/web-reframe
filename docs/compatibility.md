@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Web Reframe follows the [Agent Skills format](https://agentskills.io/specification). The same folder contains all instructions, English defaults, examples and optional helpers. The installation targets come from the [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills) and [Antigravity](https://antigravity.google/docs/skills/) documentation.
+Web Reframe follows the [Agent Skills format](https://agentskills.io/specification). The same folder contains all instructions, English defaults, templates and optional helpers. The installation targets come from the [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills) and [Antigravity](https://antigravity.google/docs/skills/) documentation.
 
 | Environment | Previous host checks (1.0.0) | Still open |
 | --- | --- | --- |
@@ -22,6 +22,10 @@ These exercises complement the [automated tests](../tests/README.md). They do no
 ## 1.1.0 checks
 
 A fresh project copy was tested without access to bundled demonstrations. Its empty templates contain no example screenshots or visitor theme. The tests exercise custom controls, motion overrides, reduced motion, user-supplied media and missing inputs. The standalone reports still require project evidence. Prior host coverage above remains scoped to the release tested.
+
+## 1.2.0 coverage
+
+See the [paired benchmark](benchmark.md) for local browser measurements, host installation scope and outstanding native model checks. Pin the tested version when comparing releases.
 
 ## Context size
 

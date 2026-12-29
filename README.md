@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="skills/web-reframe/assets/web-reframe.svg" width="84" height="84" alt="">
-</p>
-
-<h1 align="center">Web Reframe</h1>
+<h1 align="center"><img src="docs/web-reframe-cover.png" width="100%" alt="Web Reframe"></h1>
 
 <p align="center"><strong>Show your coding agent a website you like. Tell it what you’re building.</strong></p>
 
@@ -30,7 +26,7 @@ Bring a link, a clip, a screenshot or just a description. Use your own language.
 | Claude Code | `.claude/skills/` | `/web-reframe` |
 | Google Antigravity | `.agents/skills/` | `/web-reframe` |
 
-Open a fresh session in your project. Type the command above, then describe what caught your eye. Codex and Antigravity can share the same copy.
+For use across projects, see [personal installation](docs/install.md#personal-installation). You can also ask “Use Web Reframe to study this reference.” Open a fresh session in your project. Type the command above, then describe what caught your eye. Codex and Antigravity can share the same copy.
 
 <details>
 <summary>Prefer the command line?</summary>
@@ -77,6 +73,10 @@ The design direction comes from your content, audience and choices. The review t
 **When you’re ready to launch**
 
 > Check what needs to stay online when my laptop is off. Compare the costs and tell me what still needs testing. Don’t publish anything.
+
+## What changed in 1.2
+
+A stationary page can still contain a moving gallery. The optional browser helper now follows nested panels, horizontal motion and a selected element separately. Try a small change in your existing component or compare directions offline. [See the paired tests and their limits](docs/benchmark.md).
 
 ## What you need
 

@@ -1,14 +1,14 @@
 # On-demand Fidelity Report
 
-Use only when the user asks for a report or accepts the offer. For routine handoff give a short result. If they want Markdown, use the verification rows in the active [blueprint](../assets/blueprint.md). Keep evidence private. A report is a snapshot, never a trigger for tests, edits or external operations.
+Use only when the user asks for a report or accepts the offer. For routine handoff give a short result. If they want Markdown, use the verification rows in the active blueprint (`assets/blueprint.md`). Keep evidence private. A report is a snapshot, never a trigger for tests, edits or external operations.
 
 ## Hybrid Report Template
 
-Retain the [empty report shell](../assets/templates/fidelity-report.html) and provide only project evidence. Derive checks from this project's critical journey and latest accepted decisions. A booking site might compare finding a class by day, keeping the day on return and recovering from an empty result. A static page may need one annotated image and a text check. Use only applicable sections. The shell is self-contained and works without a server. Translate a local copy of the visible labels for the reviewer if appropriate. Keep enum values and data keys stable.
+Retain the empty report shell (`assets/templates/fidelity-report.html`) and provide only project evidence. Derive checks from this project's critical journey and latest accepted decisions. A booking site might compare finding a class by day, keeping the day on return and recovering from an empty result. A static page may need one annotated image and a text check. Use only applicable sections. The shell is self-contained and works without a server. Translate a local copy of the visible labels for the reviewer if appropriate. Keep enum values and data keys stable.
 
-1. Follow [verification](fidelity.md) for authorized new tests. For a report of existing results, identify source, conditions and revision. Distinguish an archive from a fresh run. Do not change a site, repeat imports, submit a form or install software just to populate the report.
+1. Follow verification for authorized new tests. For a report of existing results, identify source, conditions and revision. Distinguish an archive from a fresh run. Do not change a site, repeat imports, submit a form or install software just to populate the report.
 2. Write small UTF-8 JSON from actual evidence. Use a separate view for each independently judged state. For an agreed preview and its implementation use two labeled panels under matching conditions. Show a failure before a correction in an explicitly marked historical view. Keep each result tied to its revision. Report a current pass only from applicable evidence. Include uncertainty, missing devices and adverse trade-offs.
-3. With an existing Node runtime, compose a new private file using the [composer](../scripts/compose-report.mjs). Run from the skill directory with paths adapted to the work area. Output must be a new file.
+3. With an existing Node runtime, compose a new private file using the composer (`scripts/compose-report.mjs`). Run from the skill directory with paths adapted to the work area. Output must be a new file.
 
 ```sh
 node scripts/compose-report.mjs /private/review.json /private/review.html

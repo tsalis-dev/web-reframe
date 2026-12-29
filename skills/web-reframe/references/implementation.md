@@ -1,10 +1,12 @@
 # Adaptive Implementation
 
+For one reversible fix, use the current component and test the changed behavior and its neighbors. Stop there. For unusual scroll, hover or transitions, consult only the matching section in [Frontend and motion craft](craft.md).
+
 ## Plan at the scale of the change
 
-For costly media, growing data or persistent writes, use the [performance plan](performance.md) and [recovery](recovery.md) before the critical slice. Preserve baseline evidence. Apply [optimization](optimization.md) during implementation. After changes update only affected evidence per [workflow](workflow.md).
+For costly media, growing data or persistent writes, use the performance plan and recovery before the critical slice. Preserve baseline evidence. Apply optimization during implementation. After changes update only affected evidence per workflow.
 
-Inspect project conventions, work in progress, scope, available tools and the selected [blueprint](blueprint.md). Respect review-only and preview-only boundaries. Resolve approval for the actual build before production edits. Prefer existing dependencies. Follow [setup permissions](observe.md) before changing the environment.
+Inspect project conventions, work in progress, scope, available tools and the selected blueprint. Respect review-only and preview-only boundaries. Resolve approval for the actual build before production edits. Prefer existing dependencies. Follow setup permissions before changing the environment.
 
 Estimate risk from interacting features, unusual motion, integrations, private data, failure costs and uncertainty. Even one page can be complex. Keep the plan internal unless useful.
 
@@ -22,11 +24,11 @@ Combine or skip phases that add no value. The goal is the full authorized flow.
 2. **Critical experience.** Pick the visitor outcome whose failure would undermine the site or cause the most rework. Implement a complete, small path first. For a class studio, select a time, inspect a class and return with the choice intact. For a store, reach a safe checkout boundary. Use labeled local substitutes for unavailable services.
 3. **Verify before expanding.** Exercise the defining input, interruption, return and alternative input against the accepted preview. Fix deviations within scope. Use [review checkpoints](involvement.md#review-checkpoints) for real decisions. Keep working independently where possible.
 4. **Extend and integrate.** Build remaining features in dependency order, checking affected paths as they land. Check slow media, empty results, failed requests, retry, resize, keyboard, browser back and interactions during transitions where relevant. For a long operation preserve safe progress, check prior completion before retry and prevent duplicate effects. Stop retrying a known permanent failure. Never change content quality or external state beyond authority.
-5. **Finish.** Check the complete flow with [fidelity verification](fidelity.md). Keep private evidence, previews, reports and fixtures outside production. Apply the [milestone definition of done](delivery.md).
+5. **Finish.** Check the complete flow with fidelity verification. Keep private evidence, previews, reports and fixtures outside production. Apply the milestone definition of done.
 
 ## Implementation checkpoints
 
-For work spanning phases or interruptions, patch one concise checkpoint in [project memory](memory.md). Keep completed, in progress, remaining, tested revision and results, pending checks, blocker, next authorized action and permission limits. Update on meaningful transitions, decisions or blockers. No per-command diary. This never forces a review pause.
+For work spanning phases or interruptions, patch one concise checkpoint in project memory. Keep completed, in progress, remaining, tested revision and results, pending checks, blocker, next authorized action and permission limits. Update on meaningful transitions, decisions or blockers. No per-command diary. This never forces a review pause.
 
 On “continue”, verify the actual files, state and test evidence. Reconcile partial writes, newer changes or a stale checkpoint. Do not repeat an external operation on faith. Continue the earliest unresolved dependency in scope. When persistence is unavailable, use session context and give a compact portable handoff if needed.
 

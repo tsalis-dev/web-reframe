@@ -4,7 +4,7 @@ Use Hybrid Adaptive Discovery & Mapping. Enter during planning if delivery const
 
 ## Discover from evidence
 
-1. Read relevant decisions in [memory](memory.md), the blueprint and current [performance evidence](performance.md). Identify operator, visitor, owner of accounts and content, desired availability, publishing routine, cost limits, supported markets and exclusions. Respect existing services and the user's tolerance for maintenance.
+1. Read relevant decisions in memory, the blueprint and current performance evidence. Identify operator, visitor, owner of accounts and content, desired availability, publishing routine, cost limits, supported markets and exclusions. Respect existing services and the user's tolerance for maintenance.
 2. Inspect allowed files without running unknown setup. Trace the actual entry point, build output, rewrites, server routes, generated responses, runtime versions, filesystem writes, external integrations, scheduled work and configuration **names**. Inspect build references for absolute local paths and runtime dependencies. A public directory can still require generated data. Never collect secret values, customer records or credentials for a map.
 3. Walk the visitor's critical path and any operator write path separately. For each edge state who sends what, where it runs, where it persists, who can read it and what fails if unavailable. Distinguish a URL redirect from a backend call, an import source from the delivery origin, a preview account from the production owner and local success from production evidence.
 4. Label observed code, tested behavior with revision and conditions, user confirmation, estimate and unknown. With no project access, derive a provisional map from the brief and ask for only the missing evidence that would change the choice. With a conflict show the consequence and resolve it before relying on either source.
@@ -22,7 +22,7 @@ A static visitor path and an operational import path can coexist. Keep component
 
 ## Ask only when a decision changes
 
-Translate uncertainty into an everyday consequence. “Can you publish from this computer, or must staff publish from any device?” affects an export versus hosted editor. “Can visitors wait until your next publish?” affects update frequency. Ask about outages, peak events, data location, account ownership or a hard budget only if unresolved and material. Apply [Adaptive Discovery](discovery.md) to short answers. Proceed with labeled reversible assumptions for nonblocking unknowns. Compare conditional branches when the user wants advice only.
+Translate uncertainty into an everyday consequence. “Can you publish from this computer, or must staff publish from any device?” affects an export versus hosted editor. “Can visitors wait until your next publish?” affects update frequency. Ask about outages, peak events, data location, account ownership or a hard budget only if unresolved and material. Apply Adaptive Discovery to short answers. Proceed with labeled reversible assumptions for nonblocking unknowns. Compare conditional branches when the user wants advice only.
 
 ## Produce the smallest useful map
 
@@ -32,4 +32,4 @@ Translate uncertainty into an everyday consequence. “Can you publish from this
 
 Example — an editor publishes selections from a private catalog. A static candidate requires an exporter, a public allowlist, atomic updates and removal of withdrawn variants from public copies and caches. A hosted candidate needs compatible runtime, durable state and restricted editing. Check whether visitors also rely on live stock before recommending export.
 
-Hand [service selection](hosting.md) the required runtime, persistence, data boundaries, capacity range, nonnegotiable constraints, preferences, optional improvements and open decisions. Mapping alone supports comparison. It cannot certify launch. Save only changed decisions per [memory](memory.md). For an optional diagram use [launch tools](launch-report.md).
+Hand service selection the required runtime, persistence, data boundaries, capacity range, nonnegotiable constraints, preferences, optional improvements and open decisions. Mapping alone supports comparison. It cannot certify launch. Save only changed decisions per memory. For an optional diagram use launch tools.

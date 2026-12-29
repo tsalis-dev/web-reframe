@@ -2,7 +2,7 @@
 
 ## Decide how much help this choice needs
 
-Follow the user's current instructions, the relevant [project decision](memory.md), then other applicable preferences. Apply these approaches per topic without a setup questionnaire.
+Follow the user's current instructions, the relevant project decision, then other applicable preferences. Apply these approaches per topic without a setup questionnaire.
 
 | Approach | Signal | Response |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Before asking, identify what would change for each answer. Skip the question if 
 
 Match “B” to the question it answers, or the single active choice with that label. Save the named meaning and scope. If multiple plausible options change the outcome, ask which of those the user meant. Interpret “A with a little C” by keeping the clear part and isolating the uncertain difference. “Why?” asks for an explanation. “Continue” resumes existing scope.
 
-If the user stays unsure, change the explanation or demonstrate one reversible proposal. Avoid asking the same question differently. For repeated corrections, check for a missed decision before reopening design. Once satisfied, stop exploring that topic. Use [Hybrid Learning](learning.md) for reusable preferences.
+If the user stays unsure, change the explanation or demonstrate one reversible proposal. Avoid asking the same question differently. For repeated corrections, check for a missed decision before reopening design. Once satisfied, stop exploring that topic. Use Hybrid Learning for reusable preferences.
 
 ## Start with something the user can react to
 
@@ -43,7 +43,7 @@ Convert each decision into a visible test. “It shouldn't jump” becomes “Ch
 
 ## Trace one visitor path
 
-Infer the common device, network, starting data and plausible growth from project evidence. Separate private archives from what a visitor can see. Ask only when the answer changes an early decision. For material constraints map the journey to a [performance budget](performance.md).
+Infer the common device, network, starting data and plausible growth from project evidence. Separate private archives from what a visitor can see. Ask only when the answer changes an early decision. For material constraints map the journey to a performance budget.
 
 Keep this list internal. Use only relevant branches. Walk from entry to the outcome and back, including an awkward case. Decide which gaps change the work now and which can wait until launch.
 

@@ -1,12 +1,13 @@
 import {strict as assert} from 'node:assert';
 import {execFileSync} from 'node:child_process';
-import {mkdtemp,mkdir,readFile,writeFile,symlink,access,stat,cp,readdir} from 'node:fs/promises';
+import {rm,unlink,mkdtemp,mkdir,readFile,writeFile,symlink,access,stat,cp,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const temp=await mkdtemp(join(tmpdir(),'web reframe '));
-const run=(...args)=>execFileSync(process.execPath,[join(root,'scripts','install.mjs'),...args],{cwd:temp,stdio:'pipe'});
+try {
+const run=(...args)=>execFileSync(process.execPath,[join(root,'scripts','install.mjs'),...args],{cwd:temp,env:{...process.env,HOME:temp,USERPROFILE:temp},stdio:'pipe'});
 const source=join(root,'skills','web-reframe');
 const metadata=JSON.parse(await readFile(join(root,'scripts','skill.json'),'utf8'));
 const missing=async p=>assert.rejects(access(p),e=>e.code==='ENOENT');
@@ -27,6 +28,15 @@ for(const [host,dir] of [['codex','.agents'],['antigravity','.agents'],['claude'
  for(const mode of [[],['--check'],['--dry-run']])assert.throws(()=>run(host,target,...mode));
  assert.equal(await readFile(entry,'utf8'),'keep my decisions')
 }
+for(const [host,parent] of [['claude','.claude'],['codex','.agents'],['antigravity','.gemini/config']]){
+ const dir=join(temp,parent,'skills','web-reframe');
+ const plan=run(host,'--global','--dry-run').toString();
+ assert.ok(plan.includes(dir));await missing(dir);
+ run(host,'--global');run(host,'--global','--check');
+ await writeFile(join(dir,'SKILL.md'),'personal');
+ assert.throws(()=>run(host,'--global'));
+ assert.equal(await readFile(join(dir,'SKILL.md'),'utf8'),'personal');
+}
 const shared=join(temp,'shared');
 await mkdir(shared);
 run('codex',shared);run('antigravity',shared,'--check');run('claude',shared);
@@ -39,5 +49,8 @@ const absent=join(temp,'missing');assert.throws(()=>run('claude',absent));await 
 const linked=join(temp,'linked'),other=join(temp,'elsewhere');
 await mkdir(linked);await mkdir(other);
 await symlink(other,join(linked,'.agents'),process.platform==='win32'?'junction':'dir');
-assert.throws(()=>run('codex',linked));assert.deepEqual(await readdir(other),[]);
+try{assert.throws(()=>run('codex',linked));assert.deepEqual(await readdir(other),[])}
+finally{await unlink(join(linked,'.agents'))}
+console.log('Isolated personal installs and edit protection passed');
 console.log('Project install, manual copies, shared paths, existing edits, offline helper and link checks passed');
+}finally{await rm(temp,{recursive:true,force:true})}

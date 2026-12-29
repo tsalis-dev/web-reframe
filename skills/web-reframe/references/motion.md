@@ -1,6 +1,6 @@
 # How does the page respond?
 
-Observe first. A beginner may say “I like this site” without knowing that the pause **after** an input is the part they like. Use the [permission and observation rules](observe.md). Keep the tests proportional to the task.
+Observe first. A beginner may say “I like this site” without knowing that the pause **after** an input is the part they like. Use the permission and observation rules. Keep the tests proportional to the task.
 
 ## Find the behavior without prompting the user
 
@@ -12,7 +12,7 @@ Observe first. A beginner may say “I like this site” without knowing that th
 
 ## Turn evidence into a design choice
 
-Keep one small record per important moment in the [brief](../assets/brief.md). Include the input, what moves and stays fixed, how it ends, what interrupts it, and confidence. Record only useful measurements. Keep raw traces private.
+Keep one small record per important moment in the brief (`assets/brief.md`). Include the input, what moves and stays fixed, how it ends, what interrupts it, and confidence. Record only useful measurements. Keep raw traces private.
 
 Example for a photo list with observed coasting and a continuous preview
 
@@ -24,7 +24,7 @@ If evidence is incomplete, name the missing part. Use a short comparison preview
 
 ## Optional measurement with the bundled helper
 
-Use any capable browser tool. For an existing Playwright setup, follow [the preflight](observe.md) and run from the skill directory or adjust the script path. Supply an authorized HTTP(S) URL and a fresh private directory. Start with the first command. The second shows optional selectors for a list with a shared preview. Replace the example URL and selectors.
+With Playwright, follow the preflight in observe.md. Run from the skill folder with an authorized URL and fresh private output. The second command adds a hover preview.
 
 ```sh
 node scripts/observe.mjs motion "http://127.0.0.1:3000/" "./wheel-run" --width 1440 --height 900
@@ -33,6 +33,14 @@ node scripts/observe.mjs motion "http://127.0.0.1:3000/" "./list-run" --selector
 
 - The helper sends one down step, one up step, then a down/up pair about 100 ms apart at viewport center. Delta is a simulated wheel input in CSS pixels. It has no universal conversion to a hardware notch. Duration is the sample window per trial in milliseconds. Extend it if movement continues.
 - Read `motion.json`. Check idle movement, available travel, actual events (one, one, two), intermediate frames and targets before interpreting the summary. Times are relative to browser event delivery. A change at 0 ms was already visible at delivery. Compare the pre-input state too.
-- For document Y, `dy` is signed net travel, `positionsY` counts distinct samples and `lastChangeMs` is the last observed position change. A net zero after reversal may contain substantial movement. `quietEnd` means at least 150 ms without a sampled change. The first sampled 50% and 90% crossings are approximate. Missing crossings can indicate gaps over 80 ms, multiple inputs, no net movement, non-monotonic travel or an unsettled end. These cutoffs flag evidence quality, never design targets. Repeat sparse runs before citing timing.
-- The optional wheel selector tracks the first matching element's viewport rectangle and styles. For hover, the helper centers the first row, tries the first two visible adjacent matches and measures the first matching preview plus up to four descendant images. Check `hit`, missing elements, visibility and actual content separately. The helper cannot establish visual continuity, canvas rendering or which photograph is correct on its own. Inspect the page or a short sequence directly.
+- For document Y, dy measures signed net travel. Check positionsY and lastChangeMs. A quiet end requires 150 ms without change. Crossings at 50% and 90% are approximate and omitted for gaps above 80 ms, reversals, multiple inputs, zero net travel or an unsettled end. Repeat sparse trials.
+- Hover tracks the first two visible adjacent matches, the shared preview and up to four image layers. Check hit, visibility, target identity and continuity directly. Sampling cannot identify the right photograph.
 - If the page is locked, the wrong element receives input, or a loader persists, report the limitation and use a targeted browser interaction. Never infer absent motion from a failed test.
+
+## Read independent channels
+
+Use `--axis x` for horizontal wheel input. Keep vertical input for a sideways response to normal scrolling. Aim at the viewport center. `--scroller CSS` adds a known panel to the measured ancestors. It does not redirect input. `--selector CSS` tracks a visible feature. A fixed rectangle during travel suggests pinning. Check CSS position and both section boundaries before concluding.
+
+- Read partial, issues and readiness first. An incomplete trial or a missing channel leaves motion unknown. A blocked iframe may receive input without a parent event. Inspect the embedded experience separately when authorized.
+- Inspect summary.sources, document, panels and element. Each axis shows signed delta, absolute travel, sampled peak speed, peak time, last change and crossings. Element coordinates are viewport-relative. Never add channels together. Inspect transform frames for rotation or scale without translation. A still document can contain motion.
+- Acceleration fields approximate changes in sampled speed before and after the peak, in CSS pixels per second squared. Negative afterPeak values suggest slowing. Sparse or interrupted samples can leave fields null. Compare repeated traces and watch the result. Confidence describes sampling only.

@@ -37,6 +37,7 @@ button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}b
 #space[data-device=phone] #screen{max-width:min(96%,355px);border-radius:19px}
  #stage{isolation:isolate;position:relative;overflow:hidden;color-scheme:light;color:CanvasText;background:Canvas;letter-spacing:normal}
 #stage .frame{position:absolute;inset:0;overflow:hidden}
+#stage .frame[data-scroll-key]{overflow:auto;overscroll-behavior:contain}
 #stage .frame[inert]{pointer-events:none}
 #stage button{min-height:44px}
 #stage :focus-visible{outline:3px solid currentColor;outline-offset:2px}
@@ -263,11 +264,16 @@ function draw(play=true,dir=1){
  const old=stage.querySelector('.frame:last-child'),hadFocus=stage.contains(document.activeElement),target=document.activeElement.dataset.action;
  const v=view(),data=project.scene(v);
  const el=document.createElement('div');el.className='frame';el.dataset.layout=v.values.layout||'default';el.dataset.page=page;
+ if(data.scrollKey){el.dataset.scrollKey=data.scrollKey;el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',data.label)}
  el.innerHTML=data.html;
  for(const [key,value] of Object.entries(data.style||{}))el.style.setProperty('--'+key,value);
  for(const f of stage.querySelectorAll('.frame'))if(f!==old)f.remove();
  if(old){old.getAnimations({subtree:true}).forEach(a=>a.cancel());old.inert=true;old.setAttribute('aria-hidden','true')}
- stage.append(el);$('announce').textContent=data.label;
+ stage.append(el);
+ if(data.scrollKey && old?.dataset.scrollKey===data.scrollKey){
+  el.scrollTop=old.scrollTop;el.scrollLeft=old.scrollLeft;
+ }
+ $('announce').textContent=data.label;
  if(hadFocus){
   const bs=[...el.querySelectorAll('button')];
   (bs.find(b=>b.dataset.action===target)||bs.find(b=>b.hasAttribute('data-return'))||bs[0])?.focus({preventScroll:true})

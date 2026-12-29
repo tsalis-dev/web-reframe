@@ -1,6 +1,6 @@
 # Hosting, services and cost growth
 
-Use Adaptive Launch Intelligence to choose the simplest arrangement that preserves the agreed experience, operator routine, ownership and budget. Start with the [affected paths](architecture.md). If the user has picked a provider, check fit there first. If asked for a general strategy, stay provider neutral.
+Use Adaptive Launch Intelligence to choose the simplest arrangement that preserves the agreed experience, operator routine, ownership and budget. Start with the affected paths. If the user has picked a provider, check fit there first. If asked for a general strategy, stay provider neutral.
 
 ## Compare feasible options
 
@@ -20,4 +20,4 @@ Use comparable periods and units. Show measured inputs, estimates and missing me
 
 Example with fictional rates — 2,000 visits × 6 MB is 12 GB decimal. With 10 GB included and 3 units per started 5 GB, the extra charge is 3 units. A hard cap at 10 GB instead leaves demand unserved. The same inputs imply different recommendations.
 
-Use the optional [cost lab](launch-report.md) for scenario exploration. Keep source links in the private decision record when a report is sanitized. Refresh changed terms before commitment. Pass the chosen constraints and remaining uncertainties to [readiness](readiness.md). A recommendation grants no authority to spend.
+Use the optional cost lab for scenario exploration. Keep source links in the private decision record when a report is sanitized. Refresh changed terms before commitment. Pass the chosen constraints and remaining uncertainties to readiness. A recommendation grants no authority to spend.

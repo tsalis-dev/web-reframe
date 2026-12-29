@@ -1,5 +1,11 @@
 # Web Reframe release notes
 
+## 1.2.0
+
+- Measure panel, document and element travel separately. Capture pointer paths and partial trials. Check loaders and resolve Playwright from a trusted tools directory.
+- Route small tasks directly. Added frontend recipes, native preview selection and optional Lab scroll restoration.
+- Added personal installation, read-only Git preflight, a paired benchmark and a repository-only cover.
+
 ## 1.1.0 · Creative independence
 
 - Removed the bundled showcase, generated reports and example captures from the installed skill. Test adapters and synthetic inputs live under tests only.

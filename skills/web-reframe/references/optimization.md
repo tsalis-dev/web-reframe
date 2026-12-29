@@ -25,6 +25,6 @@ Respect reduced motion and accessibility even for signature effects. Optimize im
 
 - **Motion and rendering** — avoid forced layout loops. Schedule work with rendering, stop hidden animations, release listeners and virtualize when justified. Preserve focus, anchor, search, keyboard access, continuous motion, wraparound and navigation history. Count mounted nodes and measure again after repeated travel.
 - **Code and data** — split expensive paths, bound concurrency and retries, deduplicate work, page with stable identifiers and order. Handle stale results and unexpected partial success. Test end-of-list, duplicate and cancellation cases. Bound server work separately from visual rendering.
-- **Network and storage** — reuse immutable variants within applicable permissions. Revalidate on edits or access changes. Do not expose private content through shared caches. Forecast additional unique bytes and temporary peaks. Check space and safe cancellation before writing. Use [recovery](recovery.md) for persistent operations.
+- **Network and storage** — reuse immutable variants within applicable permissions. Revalidate on edits or access changes. Do not expose private content through shared caches. Forecast additional unique bytes and temporary peaks. Check space and safe cancellation before writing. Use recovery for persistent operations.
 
-Compare Essential, Balanced and Enhanced at the same crop and network with the [quality lab](toolkit.md) when the trade-off is visible. A smaller preview cannot show original detail.
+Compare Essential, Balanced and Enhanced at the same crop and network with the quality lab when the trade-off is visible. A smaller preview cannot show original detail.

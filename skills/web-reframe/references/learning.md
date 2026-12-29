@@ -8,7 +8,7 @@ Use feedback in the normal response. No separate learning pass, repetition count
 | --- | --- |
 | “This still snaps” when free movement was agreed | Check for a defect. Keep the existing decision and retest the fix. |
 | “Explain it in text this time” | Make a one-turn exception. Leave persistent defaults intact. |
-| “Use text for this site's reviews” | Update only this project's relevant decision under [Project Memory](memory.md). |
+| “Use text for this site's reviews” | Update only this project's relevant decision under Project Memory. |
 | “For future projects, show motion examples before explanations” | Save one personal rule if authorized storage is available, e.g. “Motion reviews → lead with an allowed example.” |
 
 Within applicable permissions, prefer current explicit instructions, then scoped project decisions, then applicable personal preferences, then skill defaults. A local exception does not overwrite a broader preference. Repeated behavior alone never opts someone into personal storage. “Remember this” without a wider scope stays in this project.
