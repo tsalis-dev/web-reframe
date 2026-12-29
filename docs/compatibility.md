@@ -29,4 +29,4 @@ See the [paired benchmark](benchmark.md) for local browser measurements, host in
 
 ## Context size
 
-The entry point went from 1,031 whitespace-delimited words in 0.9.0 to 401 in 1.0.0. It routes to task-specific guides. For example, a text-only consultation can skip the browser, reporting and deployment guides. In 1.1.0 only reusable HTML shells ship with the skill. Browser tests build disposable outputs from isolated fixtures. Actual token use depends on the model, host, project evidence and follow-up conversation.
+The entry point went from 1,031 whitespace-delimited words in 0.9.0 to 401 in 1.0.0. In 1.1.0 only reusable HTML shells ship with the skill, and browser tests build disposable outputs from isolated fixtures. In 1.2.0 the entry point uses a compact routing table (2,527 characters) and guide cross-links dropped from 121 to 5, with template and script references kept as plain paths. For example, a text-only consultation can skip the browser, reporting and deployment guides. Actual token use depends on the model, host, project evidence and follow-up conversation.

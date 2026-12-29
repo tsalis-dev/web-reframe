@@ -24,9 +24,9 @@ Bring a link, a clip, a screenshot or just a description. Use your own language.
 | --- | --- | --- |
 | Codex | `.agents/skills/` | `$web-reframe` |
 | Claude Code | `.claude/skills/` | `/web-reframe` |
-| Google Antigravity | `.agents/skills/` | `/web-reframe` |
+| Google Antigravity | `.agents/skills/` | Ask “Use Web Reframe…” |
 
-For use across projects, see [personal installation](docs/install.md#personal-installation). You can also ask “Use Web Reframe to study this reference.” Open a fresh session in your project. Type the command above, then describe what caught your eye. Codex and Antigravity can share the same copy.
+For use across projects, see [personal installation](docs/install.md#personal-installation). Open a fresh session in your project, start with the trigger above (or ask “Use Web Reframe to study this reference.”), then describe what caught your eye. Codex and Antigravity can share the same copy.
 
 <details>
 <summary>Prefer the command line?</summary>

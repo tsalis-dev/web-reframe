@@ -67,6 +67,7 @@ async function install(){
  }
  await verify(target);
  console.log('Installed and verified. '+label);
- console.log('Open the project in a fresh session. Try '+(host==='codex'?'$':'/')+'web-reframe')
+ const start=host==='codex'?'$web-reframe':host==='claude'?'/web-reframe':'“Use Web Reframe to study this reference.”';
+ console.log((personal?'Reopen the host in a fresh session.':'Open the project in a fresh session.')+' Try '+start)
 }
 install().catch(e=>{console.error(e.message);console.error('Existing copies are never replaced. Review any partial installation manually.');process.exitCode=1});

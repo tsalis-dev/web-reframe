@@ -69,7 +69,7 @@ try{
 const folder=await mkdtemp(join(tmpdir(),'wr-ready-'));
 const server=createServer((req,res)=>{
  res.setHeader('content-type','text/html');
- res.end('<!doctype html><body style="margin:0;height:3000px"><div class="preloader" style="position:fixed;inset:0"></div><main hidden>Ready</main><script>setTimeout(()=>{document.querySelector("div").remove();document.querySelector("main").hidden=false},1200)</script>');
+ res.end('<!doctype html><body style="margin:0"><div class="preloader" style="position:fixed;inset:0"></div><main hidden style="height:3000px">Ready</main><script>setTimeout(()=>{document.querySelector("div").remove();document.querySelector("main").hidden=false},1200)</script>');
 });
 try{
  await new Promise(done=>server.listen(0,'127.0.0.1',done));

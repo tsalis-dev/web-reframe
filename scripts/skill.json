@@ -34,7 +34,7 @@
     "references/hosting.md": "8bf5327914d6f296349f80fbf285e38f927a44b586f234f24d854e6dc27a7f06",
     "references/implementation.md": "e318bb32190da602e932b83bc432d3182d23da8fab1a98b2c2966493d3ec8127",
     "references/involvement.md": "907c67272e2ffc982860419b65ebfc18447ff74802ad3e5e20a906c8d8f5b89d",
-    "references/lab.md": "10ffcc980e7c828d827c37fc503798d7449eaf703e313641409faf074d027016",
+    "references/lab.md": "1833eaa9b04f9aadbbd6e9e2c200825c39fabcb59780b5a27ba5f9507a54f846",
     "references/launch-report.md": "5bbd21b9e01d89e9e8dfe97c5652ab9780f581b2227d91f124ba2f14d9ca4a2f",
     "references/learning.md": "c29bb306c2055ad844cf920c4615defcb1c9015ad6d6c92c72fce95897bbb81e",
     "references/memory.md": "7a9e36392aa93846c6097565f7fb61d16334817e2c5270dea8aa2e9b327812fe",
@@ -55,7 +55,7 @@
     "scripts/compose-tool.mjs": "abe07dbd40675185ea1517fc1dd17413e2beb25fcea8b62bb57d1ecfd51c8986",
     "scripts/launch.mjs": "74708ee6e429890f6a53fc0899137960c1d46fe09e2f84979ba4237cf9493fb6",
     "scripts/motion.mjs": "a52a3c3ea58a66aac70cdc36f156f1864d07ad16a5b2f534706f83e4243f7df9",
-    "scripts/observe.mjs": "df2f1ac2f390e798c25a29afff05e08d8a2559f79487c856378c233a9ae5af94",
+    "scripts/observe.mjs": "b9b89eaa2e309e4fffb1c2085046a6c86e6142aaa7472c21f496e9dfe2dd0409",
     "scripts/privacy.mjs": "3489d9e783fc82a34bf3e52ee5caaaa7ae83b5921c4027628cb92306f3d7c7d6",
     "scripts/simulate.mjs": "65729663e30bdb4893bd64dd47baf068adda1aa4b437bea885372b9cde5b2af6"
   }

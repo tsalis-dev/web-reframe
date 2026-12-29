@@ -31,7 +31,10 @@ async function waitForScene(page,ready){
       const el=document.querySelector(css);
       if(!el||!visible(el))return false;
       const b=el.getBoundingClientRect();
-      if(!el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))return false;
+      const left=Math.max(0,b.left),right=Math.min(innerWidth,b.right);
+      const top=Math.max(0,b.top),bottom=Math.min(innerHeight,b.bottom);
+      if(right<=left||bottom<=top)return false;
+      if(!el.contains(document.elementFromPoint(left+(right-left)/2,top+(bottom-top)/2)))return false;
     }
     return !Array.from(document.querySelectorAll('[aria-busy="true"],[role="progressbar"],.preloader,#preloader,.loading-screen')).some(el=>{
       const r=el.getBoundingClientRect();

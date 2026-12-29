@@ -12,7 +12,7 @@ A browser and Node are optional for the core instructions. Use a trusted package
 | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/web-reframe/SKILL.md` | `$web-reframe Suggest a phone alternative to hover. No files.` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/web-reframe/SKILL.md` | `/web-reframe Suggest a phone alternative to hover. No files.` |
-| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/web-reframe/SKILL.md` | `/web-reframe Suggest a phone alternative to hover. No files.` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/web-reframe/SKILL.md` | `Use Web Reframe to suggest a phone alternative to hover. No files.` |
 
 A good first answer describes a concrete touch interaction without changing files. To verify discovery, check the host's skills list or command picker too. A plausible answer alone cannot establish discovery. Other [Agent Skills](https://agentskills.io/specification) clients have their own discovery settings.
 
